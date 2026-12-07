@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>RJ's Portfolio</title>
+<script src="news.js"></script>
 <meta name="description" content="Portfolio of Rojann (R.J.) Portacion, computer engineering student at UMass Lowell working in semiconductor process engineering. Resume, Applied Materials co-op, research, projects and contact.">
 <meta name="author" content="Rojann (R.J.) Portacion">
 <link rel="canonical" href="https://rojann.com/">
@@ -29,7 +30,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 html.boot,html.boot body{background:#e60012}html.boot #rjin{opacity:1;visibility:visible;transition:none}
-body{background:#f4f4f2;color:var(--ink);font:500 16px/1.5 "Fredoka",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{background:#eef3f6;color:var(--ink);font:500 16px/1.5 "Fredoka",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 button,input{font:inherit;color:inherit}
 .sel{user-select:text;-webkit-user-select:text}
 svg text{font-family:"Fredoka",system-ui,sans-serif}
@@ -368,7 +369,7 @@ h3.st{font-size:15px;font-weight:800;color:#8b9196;margin:18px 0 8px}
 .gmw{max-width:860px;margin:0 auto;padding:6px 4px 18px;display:grid;gap:14px}.gmh{text-align:center;padding:22px 18px}.gmh .tt{margin:8px 0 6px}.gmh p{margin:0 auto;max-width:520px;color:#646a70}
 .gmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:640px){.gmg{grid-template-columns:1fr}}
 .gmc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 12px;text-align:center;animation-delay:calc(.15s + var(--i)*.08s)}.gmd svg{width:96px;height:96px;animation:gmspin 6s linear infinite;filter:drop-shadow(0 4px 8px rgba(0,40,80,.18))}@keyframes gmspin{to{transform:rotate(360deg)}}
-.gmc b{font-size:18px}.gmc small{color:#646a70}.gml{margin-top:6px;font-size:13px;font-weight:700;color:#8a96a0;background:#eef3f6;border-radius:12px;padding:3px 10px}
+.gmc b{font-size:18px}.gmc small{color:#646a70}.gmb{margin-top:8px;text-decoration:none}.gmp .gmd svg{animation-duration:10s}.gml{margin-top:6px;font-size:13px;font-weight:700;color:#8a96a0;background:#eef3f6;border-radius:12px;padding:3px 10px}
 @media(prefers-reduced-motion:reduce){.gmd svg{animation:none}}
 /* maker */
 .mk{height:100%;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px}
@@ -544,12 +545,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 #crt{position:fixed;inset:0;pointer-events:none;z-index:95;display:none;overflow:hidden}
 .fx #crt{display:block}
 #crt>div{position:absolute;pointer-events:none}
-#crt .sl{inset:-6px 0;background:repeating-linear-gradient(180deg,rgba(20,35,50,.055) 0 1px,rgba(255,255,255,0) 1px 3px);animation:sl 1.6s linear infinite}
+#crt .sl{inset:-6px 0;will-change:transform;background:repeating-linear-gradient(180deg,rgba(20,35,50,.055) 0 1px,rgba(255,255,255,0) 1px 3px);animation:sl 1.6s linear infinite}
 @keyframes sl{to{transform:translateY(3px)}}
 #crt .ms{inset:0;background:repeating-linear-gradient(90deg,rgba(255,40,80,.018) 0 1px,rgba(40,255,140,.014) 1px 2px,rgba(40,120,255,.02) 2px 3px)}
-#crt .gr{inset:-60%;opacity:.022;background-size:160px 160px;animation:grain .7s steps(7) infinite}
+#crt .gr{inset:-12%;will-change:transform;opacity:.022;background-size:160px 160px;animation:grain .7s steps(7) infinite}
 @keyframes grain{0%{transform:translate(0,0)}14%{transform:translate(-7%,4%)}28%{transform:translate(5%,-6%)}42%{transform:translate(-3%,8%)}57%{transform:translate(8%,2%)}71%{transform:translate(-6%,-3%)}85%{transform:translate(3%,6%)}100%{transform:translate(0,0)}}
-#crt .band{left:0;right:0;top:-30vh;height:26vh;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.09) 45%,rgba(170,220,255,.07) 55%,rgba(255,255,255,0));animation:band 7.5s cubic-bezier(.4,0,.6,1) infinite}
+#crt .band{left:0;right:0;will-change:transform;top:-30vh;height:26vh;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.09) 45%,rgba(170,220,255,.07) 55%,rgba(255,255,255,0));animation:band 7.5s cubic-bezier(.4,0,.6,1) infinite}
 @keyframes band{0%{transform:translateY(0)}65%,100%{transform:translateY(170vh)}}
 #crt .vg{inset:0;background:radial-gradient(ellipse 115% 105% at 50% 50%,rgba(0,0,0,0) 60%,rgba(18,30,45,.22) 100%);animation:flick 5s steps(1) infinite}
 @keyframes flick{0%,100%{opacity:1}23%{opacity:.86}24%{opacity:1}61%{opacity:.93}62%{opacity:1}88%{opacity:.9}89%{opacity:1}}
@@ -848,7 +849,7 @@ body[data-cur=p] #cursor .cp,body[data-cur=h] #cursor .ch,body[data-cur=o] #curs
 .wscn{position:relative;flex:none;height:clamp(220px,36vh,340px);border-radius:22px;overflow:hidden;border:3px solid #d6ebf5;background:linear-gradient(#eaf6fd,#d6ecf7);margin:2px 0 14px;box-shadow:inset 0 2px 8px rgba(30,90,130,.12)}
 .wscv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wtag{position:absolute;left:12px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.88);color:#1e8fd0;font-weight:700;font-size:12.5px;letter-spacing:.04em;box-shadow:0 2px 0 rgba(150,190,215,.5)}
-#ghc{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:19;display:none;pointer-events:none;transform-origin:0 0;box-sizing:border-box;border:0 solid #d0d5d9;background:linear-gradient(#fff,#eef6fb);will-change:transform}
+#ghc{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:19;display:none;pointer-events:none;transform-origin:0 0;box-sizing:border-box;border:0 solid #c9d2d8;background:rgba(255,255,255,.12);box-shadow:0 0 0 1px rgba(255,255,255,.6) inset;will-change:transform}
 .wscv{z-index:1}.wtag{z-index:2}
 .mt{position:absolute;z-index:0;left:0;top:0;width:640px;height:368px;transform-origin:0 0;opacity:0;background:#1b1d29;color:#fff;font:600 15px/1.2 "Fredoka",system-ui,sans-serif;display:flex;flex-direction:column;padding:10px;box-sizing:border-box;pointer-events:none;backface-visibility:hidden}
 .mtt{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 9px}.mtr{color:#ff6b6b}
@@ -984,21 +985,11 @@ const RS=[
  {k:'fo',t:'Fiber-optic sensors and a glucose biosensor',lab:'Wang Laboratory of Optics',pi:'Dr. Xingwei Wang',when:'Feb 2025 – Aug 2025',role:'Research Associate, Photonics',col:'#ff8a3d',art:'fiberb',
   sum:'Fabricated fiber-optic biosensors, strain sensors and shape sensors in the cleanroom, led a glucose biosensor project and developed a new fiber-shaping technique.',
   pn:[['Cleanroom fabrication',['Fiber splicing, stripping and shaping','Etching with glass etchant, BOE and HCl-based solutions','Biosensors, strain sensors and shape sensors']],['Glucose biosensor',['Key project in the lab','Reviewed state-of-the-art glucose sensing','Designed an approach for the lab’s goals and constraints']],['New fiber-shaping technique',['Alternative to the lab’s tapered-edge process','Validated through extensive testing','Backed by data analysis']],['Characterization',['OFDR on an ODiSI system','Spectral response and wavelength shifts','Signal stability']]]}];
-const NEWS=[
- {tag:'Now',h:'Wrapping up a process engineering co-op at Applied Materials',d:'Jul – Dec 2026 · Billerica, MA',t:'Cu electroplating for advanced packaging. Customer wafer fill time cut in half, from 10 hours to 5.',go:['projects:cu','Open the project case']},
- {tag:'Next',h:'Joining UMass Lowell’s Core Research Facilities as an incoming nanofabrication engineer',d:'Jan – May 2027 · Lowell, MA',t:'Lithography, deposition and etch, plus leading a project on superhydrophobic microstructures.',go:['experience','See the timeline']},
- {tag:'Exploring',h:'Chip design and digital hardware',d:'On the horizon',t:'Building on logic design, FPGA work and Quartus Prime.',go:['skills','See the skills']},
- {tag:'Open to',h:'Summer/fall 2027 co-ops in semiconductor process, packaging or equipment engineering',d:'Based in Massachusetts',t:'Or just to talk shop. The quickest way to reach R.J. is the message board.',go:['contact','Open the message board']},
- {tag:'Spotlight',h:'Featured in UMass Lowell’s STEP Research Initiative highlights',d:'2025–26 · Ga₂O₃ by LPCVD with Dr. Anhar Bhuiyan',t:'Profiled for growing gallium oxide films for next-generation power electronics.',go:['research:ga','See the research']},
- {tag:'Fellowship',h:'Wayfair Applied AI Automation Engineering Fellowship',d:'Dec 2025 – Feb 2026',t:'Built multi-agent AI workflows, data pipelines and dashboards for market intelligence.',go:['work','See work history']},
- {tag:'Leadership',h:'Founded IGNITE at UMass Lowell',d:'Nov 2025',t:'Built the mission, governance and first mentorship and career-development programs.',go:['leadership','See leadership']}];
-/* LinkedIn posts: add the newest first. {d:'Dec 2026', h:'One-line headline', url:'https://www.linkedin.com/posts/...'} */
-const LI_POSTS=[
- {d:'Nov 2026 · Northeastern University',h:'Danced for the first time, at Kamayan 2026',t:'Went on stage with UML TFC in 4 of 5 numbers after five weeks of practice and a hell week that ran to midnight every night.',url:'https://www.linkedin.com/feed/update/urn:li:activity:7528580307722199040/',pics:['news/kamayan.jpg']},
- {d:'Nov 2026 · UMass Lowell',h:'Named a Shah Academy Scholar, on the second try',t:'Missed the interview round last year, kept showing up to every event anyway, and got in this year.',url:'https://www.linkedin.com/feed/update/urn:li:activity:7522055447625789440/',pics:['news/shah.jpg']},
- {d:'Aug 2026 · Applied Materials, Billerica',h:'First weeks as an ECD process engineer co-op',t:'Learning how bath chemistry, recipes and tool settings all push on each other, with plenty of cleanroom time in the bunny suit.',url:'https://www.linkedin.com/posts/rjportacion_agtg-ugcPost-7486653899681009664-AguR/',pics:['news/amat.jpg']}];
-/* photos for a post: put files in the artifact's news/ folder and list them in pics, e.g. pics:['news/kam1.jpg'] */
-const TK='Looking for summer/fall 2027 co-ops in semiconductor process, packaging or equipment engineering   ·   Incoming nanofabrication engineer at UMass Lowell Core Research Facilities (Jan 2027)   ·   Applied Materials co-op: wafer fill time cut 50%   ·   Exploring chip design next   ·   ';
+/* News lives in news.js (window.SITE_NEWS) so posts can be added without touching this file */
+const SNEWS=window.SITE_NEWS||{},nesc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const NEWS=(SNEWS.highlights||[]).map(x=>({tag:nesc(x.label||'News'),h:nesc(x.title),d:nesc(x.when),t:nesc(x.text),go:x.goTo?[nesc(x.goTo),nesc(x.button||'Open')]:null}));
+const LI_POSTS=(SNEWS.posts||[]).map(x=>({tag:nesc(x.label||'LinkedIn'),d:nesc([x.date,x.place].filter(Boolean).join(' · ')),h:nesc(x.title),t:nesc(x.text),url:nesc(x.link||''),cta:x.button?nesc(x.button):null,go:x.goTo?[nesc(x.goTo),nesc(x.button||'Open')]:null,pics:(x.photos||[]).map(nesc)}));
+const TK=(SNEWS.ticker&&SNEWS.ticker.length?SNEWS.ticker.map(nesc).join('   ·   '):'Looking for summer/fall 2027 co-ops')+'   ·   ';
 const ROLES=[
  {fit:'clean',t:'Process engineer',d:'Cu electroplating co-op at Applied Materials',go:'experience'},
  {fit:'lab',t:'Researcher',d:'Ga₂O₃ thin films and fiber-optic sensors',go:'research'},
@@ -1019,7 +1010,7 @@ const PANTS=['#8f9298','#2c3550','#1f1f22','#c8b48a','#4a6fa5','#6b7a52','#8a4b3
 const GLC=[['rgba(214,217,220,.95)','rgba(255,255,255,.16)'],['#26262a','rgba(255,255,255,.08)'],['#c9a24a','rgba(255,255,255,.1)'],['#d23b3b','rgba(255,255,255,.1)'],['#2f6fd6','rgba(255,255,255,.1)']];
 const GLASSES=[null,[.125,.1,'tor13'],[.115,.115,'tor13'],[.14,.14,'sq'],[.135,.105,'tor20',1],[.1,.078,'tor13'],[.15,.15,'tor13'],[.165,.13,'sq'],[.14,.125,'tor13',1],[.14,.12,'sq',0,.2],[.12,.12,'tor06'],[.15,.14,'sq',1]];
 const GLN=['None','Rounded','Round','Square','Sunglasses','Small oval','Big round','Wide rectangle','Aviators','Cat-eye','Thin wire','Square shades'];
-const RJ={skin:4,face:2,hair:0,hc:0,eyes:5,ec:0,lash:0,lip:0,frk:0,brows:4,nose:4,mouth:1,gl:3,glc:0,beard:0,shirt:11,pants:0,wide:1,chain:1,h:1,b:1.08};
+const RJ={skin:4,face:2,hair:0,hc:0,eyes:5,ec:0,lash:0,lip:0,frk:0,brows:4,nose:10,ny:.08,mouth:1,gl:3,glc:0,beard:0,shirt:11,pants:0,wide:1,chain:1,h:1,b:1.08};
 const FACE=[['ellipse',34,37],['ellipse',31,39],['rect',33,37],['ellipse',36,34]];
 let curls='';for(let a=180;a<=360;a+=22.5){const t=a*Math.PI/180;curls+=`<circle cx="${(60+35*Math.cos(t)).toFixed(1)}" cy="${(46+34*Math.sin(t)).toFixed(1)}" r="11.5"/>`}
 curls+='<circle cx="60" cy="13" r="13"/><circle cx="43" cy="19" r="12"/><circle cx="77" cy="19" r="12"/>';
@@ -1092,7 +1083,9 @@ const PI=Math.PI,TAU=PI*2;
 const sph=(u,v)=>[Math.sin(PI*v)*Math.sin(TAU*u),-Math.cos(PI*v),Math.sin(PI*v)*Math.cos(TAU*u)];
 function surf(fn,nu,nv){const P=[],N=[],I=[],e=1e-3;for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu,v=j/nv;P.push(...fn(u,v));const vv=clamp(v,e*2,1-e*2),du=V3.sub(fn(u+e,vv),fn(u-e,vv)),dv=V3.sub(fn(u,vv+e),fn(u,vv-e));N.push(...V3.nrm(V3.cross(du,dv)))}
  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;I.push(a,c,b,b,c,d)}return {p:new Float32Array(P),n:new Float32Array(N),i:new Uint16Array(I)}}
-const tor=(k,a0=0,a1=TAU)=>surf((u,v)=>{const a=a0+(a1-a0)*u,b=TAU*v;return [(1+k*Math.cos(b))*Math.cos(a),(1+k*Math.cos(b))*Math.sin(a),k*Math.sin(b)]},40,12);
+/* lathe with one ring per profile point and flat normals per segment: few triangles, crisp edges */
+const latheF=(pts,nu)=>{const P=[],N=[],I=[];let base=0;for(let k=0;k<pts.length-1;k++){const [r0,y0]=pts[k],[r1,y1]=pts[k+1],tl=Math.hypot(r1-r0,y1-y0)||1,nr=(y1-y0)/tl,ny=-(r1-r0)/tl;for(const [r,y] of [[r0,y0],[r1,y1]])for(let i=0;i<=nu;i++){const a=TAU*i/nu,sa=Math.sin(a),ca=Math.cos(a);P.push(r*sa,y,r*ca);N.push(nr*sa,ny,nr*ca)}for(let i=0;i<nu;i++){const a=base+i,b=a+1,c=a+nu+1,d=c+1;I.push(a,c,b,b,c,d)}base+=2*(nu+1)}return {p:new Float32Array(P),n:new Float32Array(N),i:new Uint16Array(I)}};
+const tor=(k,a0=0,a1=TAU)=>surf((u,v)=>{const a=a0+(a1-a0)*u,b=TAU*v;return [(1+k*Math.cos(b))*Math.cos(a),(1+k*Math.cos(b))*Math.sin(a),k*Math.sin(b)]},32,10);
 
 function flowR(d){const [x,y,z]=d,ax=Math.abs(x),tri=u=>{const f=u-Math.floor(u);return 1-Math.abs(2*f-1)},tF=.5-.42*ss(0,.7,ax),tS=.0,tB=-.58;let t=z>=0?tS+(tF-tS)*ss(0,.62,z):tS+(tB-tS)*ss(0,.6,-z);t-=.085*Math.pow(tri(Math.atan2(x,z)*3.3+.5),3)*ss(.07,.3,ax+Math.max(0,-z));const H=ss(t-.045,t+.045,y);
  return .965+H*(.07+.13*ss(-.25,.9,y)+.06*ss(.25,.9,z)*ss(.3,.85,y)+.035*ss(.18,.6,ax)*ss(.2,.8,z)-.035*Math.exp(-((x/.06)**2))*ss(-.2,.2,z)*ss(.7,.95,y)+.014*Math.sin(z*20+ax*7)*ss(.05,.6,y))}
@@ -1126,9 +1119,9 @@ function flowGeo(){const D=PI/180,tri=u=>{const f=u-Math.floor(u);return 1-Math.
  return surf((u,v)=>{const ph=(u-.5)*TAU,af=Math.abs(ph),b=bnd(af),la=PI/2-v*(PI/2-b),cl=Math.cos(la),sl=Math.sin(la);
   let r=1.09+.12*ss(-.2,1,sl)+.05*ss(.4,.95,sl)*ss(60*D,0,af)+.06*ss(-.1,.45,sl)*(1-ss(.6,1,sl))+.03*ss(10*D,45*D,af)*ss(120*D,60*D,af)-.035*Math.exp(-((ph/.07)**2))*ss(.55,.95,sl)*(af<PI/2?1:0)+.006*Math.sin(ph*18)*ss(.25,1,v);
   r=Math.max(1.02,r*(1-.06*ss(.8,1,v)));return [cl*Math.sin(ph)*r,sl*r,cl*Math.cos(ph)*r]},110,44)}
-const dsurf=f=>surf((u,v)=>{const d=sph(u,v),r=f(d);return [d[0]*r,d[1]*r,d[2]*r]},110,80);
+const dsurf=f=>surf((u,v)=>{const d=sph(u,v),r=f(d);return [d[0]*r,d[1]*r,d[2]*r]},92,68);
 const GEOF={
- sph:()=>surf(sph,32,22),dome:()=>surf((u,v)=>sph(u,.5+.5*v),32,12),
+ sph:()=>surf(sph,24,16),dome:()=>surf((u,v)=>sph(u,.5+.5*v),32,12),
  cyl:()=>surf((u,v)=>[Math.sin(TAU*u),v,Math.cos(TAU*u)],20,1),
  torso:()=>surf((u,v)=>{let y,r;if(v<.08){y=0;r=.86*v/.08}else{const t=(v-.08)/.92;y=t;r=(.86+.14*Math.sin(Math.min(1,t/.3)*PI/2))*(1-.1*t)*Math.sqrt(Math.max(0,1-Math.pow(Math.max(0,(t-.68)/.33),2)))}return [r*Math.sin(TAU*u),y,r*Math.cos(TAU*u)]},32,24),
  leg:()=>surf((u,v)=>{let y,r;if(v<.1){y=0;r=v/.1}else{y=(v-.1)/.9;r=1-.22*y}return [r*Math.sin(TAU*u),y,r*Math.cos(TAU*u)]},20,8),
@@ -1139,7 +1132,7 @@ const GEOF={
  hood:()=>dsurf(([x,y,z])=>{const q=(x/.6)**2+((y-.02)/.6)**2,face=(1-ss(.95,1.0,q))*ss(.05,.4,z);return .92+.245*(1-face)}),
  beard1:()=>dsurf(([x,y,z])=>.97+.04*ss(.0,-.22,y)*ss(-.3,.3,z)),
  beard3:()=>dsurf(([x,y,z])=>{const mo=Math.exp(-((x/.22)**2+((y+.32)/.08)**2));return .965+.08*ss(.02,-.22,y)*ss(-.35,.2,z)*(1-mo*ss(.3,.8,z))}),
- _:k=>DGEO[k]||(k==='hair20'?flowGeo():k.startsWith('hs')?shellGeo(HAIRS[+k.slice(2)].g):k.startsWith('hz')?strandGeo(HAIRS[+k.slice(2)].g):k.startsWith('mhd')?surf((u,v)=>{const ph=(u-.5)*TAU,la=(v-.5)*PI;return HMAP(FD(ph,la),+k.slice(3))},64,40):dsurf(d=>hairR(+k.slice(4),d)))};
+ _:k=>DGEO[k]||(k==='hair20'?flowGeo():k.startsWith('hs')?shellGeo(HAIRS[+k.slice(2)].g):k.startsWith('hz')?strandGeo(HAIRS[+k.slice(2)].g):k.startsWith('mhd')?surf((u,v)=>{const ph=(u-.5)*TAU,la=(v-.5)*PI;return HMAP(FD(ph,la),+k.slice(3))},54,36):dsurf(d=>hairR(+k.slice(4),d)))};
 const VS='attribute vec3 p;attribute vec3 n;uniform mat4 M,VP;uniform mat3 Nm;varying vec3 vN,vW;void main(){vec4 w=M*vec4(p,1.);vW=w.xyz;vN=Nm*n;gl_Position=VP*w;}';
 const FS='precision mediump float;uniform vec3 C,E,L;uniform vec4 Fg;uniform float A,Sp,Rm;varying vec3 vN,vW;void main(){vec3 n=normalize(vN),v=normalize(E-vW);if(dot(n,v)<0.)n=-n;float d=dot(n,L),w=clamp((d+.55)/1.55,0.,1.),h=.5+.5*n.y;vec3 c=C*(.34+.22*h+.62*w*w);vec3 hv=normalize(L+v);c+=vec3(1.)*pow(max(dot(n,hv),0.),34.)*Sp;float r=pow(1.-max(dot(n,v),0.),2.4);c+=vec3(.78,.9,1.)*r*Rm;c+=vec3(1.,.97,.93)*pow(max(dot(n,normalize(vec3(-.6,.3,.5))),0.),3.)*.07;float fd=clamp((length(vW-E)-12.)/70.,0.,1.)*Fg.w;c=mix(c,Fg.rgb,fd);gl_FragColor=vec4(c,A);}';
 const GVS='attribute vec3 p;uniform mat4 M,VP;varying vec2 q;void main(){q=p.xz;gl_Position=VP*M*vec4(p,1.);}';
@@ -1544,8 +1537,8 @@ const ART={
 /* ================= 3D channel banners ================= */
 const lathe=(pts,nv=40)=>{const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const T=L[L.length-1];return surf((u,v)=>{const s=v*T;let i=1;while(i<pts.length-1&&L[i]<s)i++;const k=clamp((s-L[i-1])/((L[i]-L[i-1])||1),0,1),r=pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k,y=pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k;return [r*Math.sin(TAU*u),y,r*Math.cos(TAU*u)]},28,nv)};
 Object.assign(GEOF,{
- disc:()=>lathe([[0,0],[.96,0],[1,.04],[1,.96],[.96,1],[0,1]],24),
- cone:()=>lathe([[0,0],[1,0],[0,1]],12),
+ disc:()=>latheF([[0,0],[.96,0],[1,.04],[1,.96],[.96,1],[0,1]],28),
+ cone:()=>latheF([[0,0],[1,0],[0,1]],24),
  flask:()=>lathe([[0,0],[.88,0],[1,.1],[1,.28],[.92,.42],[.36,.9],[.33,1.42],[.42,1.48],[.42,1.52]],50),
  liq:()=>lathe([[0,0],[.86,0],[.96,.1],[.96,.27],[.9,.4],[0,.4]],24),
  cup:()=>lathe([[0,0],[.6,0],[.6,.1],[.5,.14],[.16,.2],[.12,.5],[.22,.6],[.7,.78],[.82,1.25],[.88,1.3],[0,1.3]],60),
@@ -1577,7 +1570,7 @@ const SCN={
  work:t=>{const B=MM(mT(-.65,-.85,0),mY(t*.4)),ex=[Pp('tea',mm(B,mS(.48)),[.89,.74,.55],1,.4)];for(let i=0;i<7;i++){const a=i*2.4,r=.17+(i%2)*.08;ex.push(Pp('sph',mm(B,MM(mT(Math.cos(a)*r,.07+Math.abs(Math.sin(t*3+i))*.04+(i>4?.12:0),Math.sin(a)*r),mS(.07))),[.18,.12,.1],1,1))}ex.push(Pp('cyl',mm(B,cylAB([.08,.3,0],[.2,1.15,.05],.04)),[1,.48,.66],1,.6),Pp('bcup',mm(B,mS(.5)),[.95,.97,1],.32,1.4,.8),Pp('dome',mm(B,MM(mT(0,.7,0),mS(.47,.12,.47))),[.95,.97,1],.45,1.2));const C=MM(mT(.75,-.55,0),mY(-.5+Math.sin(t*.9)*.25),mZ(Math.sin(t*1.7)*.05));ex.push(Pp('box',mm(C,mS(.5,.34,.16)),[.48,.32,.2],1,.5),Pp('box',mm(C,MM(mT(0,.2,0),mS(.505,.06,.165))),[.56,.38,.25],1,.5),Pp('tor13',mm(C,MM(mT(0,.42,0),mS(.15,.11,.15))),[.36,.23,.14],1,.6),Pp('box',mm(C,MM(mT(0,.08,.165),mS(.06,.05,.01))),[1,.78,.24],1,1.2));return {cam:{e:[0,.45,4.7],t:[0,-.15,0],f:.55},ex}}};
 let M3=null;const MCV=document.createElement('canvas');try{M3=GL3(MCV,false)}catch(e){M3=null}
 const T0=performance.now(),TT=[];
-function m3loop(now){requestAnimationFrame(m3loop);if(!M3||document.hidden)return;const menu=$('#menu');if(!menu.classList.contains('on')||menu.classList.contains('off'))return;if((m3loop.k=(m3loop.k||0)+1)%2)return;
+function m3loop(now){requestAnimationFrame(m3loop);if(!M3||document.hidden)return;const menu=$('#menu');if(!menu.classList.contains('on')||menu.classList.contains('off'))return;if((m3loop.k=(m3loop.k||0)+1)%2&&GLQ.max<1)return;
  const d=DPR(),t=(now-T0)/1000,pr=$('#pages').getBoundingClientRect(),dtm=Math.min(.05,(now-(m3loop.l||now))/1000);m3loop.l=now;
  const vis=[];$$('#pages .tile').forEach((tile,i)=>{const cv=tile.querySelector('.tcv');if(!cv)return;const r=tile.getBoundingClientRect();if(r.right<pr.left-4||r.left>pr.right+4||r.width<10)return;const f=SCN[tile.dataset.id];if(!f)return;const w=Math.max(2,Math.round(cv.offsetWidth*d)),h=Math.max(2,Math.round(cv.offsetHeight*d));vis.push({tile,i,cv,f,w,h})});
  if(!vis.length)return;let AW=0,AH=0;vis.forEach(v=>{v.x=AW;AW+=v.w+2;AH=Math.max(AH,v.h)});if(MCV.width<AW||MCV.height<AH){MCV.width=Math.max(MCV.width,AW);MCV.height=Math.max(MCV.height,AH)}
@@ -1589,7 +1582,7 @@ function spLive(id,box){const f=SCN[id];if(!f)return null;const cv=document.crea
  const loop=now=>{const b=cv.getBoundingClientRect(),d=DPR();const w=Math.max(2,Math.round(cv.offsetWidth*d)),h=Math.max(2,Math.round(cv.offsetHeight*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}render(X,f((now-t0)/1000+2));raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
  return ()=>{cancelAnimationFrame(raf);X.kill();cv.remove()}}
 
-const CH=[['resume','Resume','One page, plus the PDF.'],['experience','Experience','Applied Materials, two research labs, and what’s next.'],['projects','Projects','Seven cases on the shelf.'],['research','Research','Two lab posters you can zoom into.'],['skills','Skills','Process, metrology, chips, hardware and code.'],['leadership','Leadership','IGNITE, peer leading and more.'],['education','Education','UMass Lowell, Computer Engineering.'],['awards','Awards & Certs','Trophies, scholarships and certifications.'],['plaza','Plaza','Meet every version of R.J.'],['games','Games','Work in progress: little games to play.'],['news','News','What’s new and what’s next.'],['work','Work History','Registrar, AI fellowship, Gong Cha, Staples.']];
+const CH=[['resume','Resume','One page, plus the PDF.'],['experience','Experience','Applied Materials, two research labs, and what’s next.'],['projects','Projects','Seven cases on the shelf.'],['research','Research','Two lab posters you can zoom into.'],['skills','Skills','Process, metrology, chips, hardware and code.'],['leadership','Leadership','IGNITE, peer leading and more.'],['education','Education','UMass Lowell, Computer Engineering.'],['awards','Awards & Certs','Trophies, scholarships and certifications.'],['plaza','Plaza','Meet every version of R.J.'],['games','Games','Little games to play, right in your browser.'],['news','News','What’s new and what’s next.'],['work','Work History','Registrar, AI fellowship, Gong Cha, Staples.']];
 const NAME={settings:'Settings',contact:'Message Board'},SUB={settings:'Sound, music and pointer.',contact:'Leave R.J. a message.'};
 CH.forEach(([id,n,s])=>{NAME[id]=n;SUB[id]=s});NAME.maker=NAME.maker||'Avatar Maker';SUB.maker=SUB.maker||'Make yourself and join the plaza.';
 
@@ -1677,7 +1670,7 @@ function menuOut(r){const s=1.16,ox=r?r.left+r.width/2:innerWidth/2,oy=r?r.top+r
  fly(MENU,{transform:'none',opacity:1},{transform:`scale(${s})`,opacity:0},{d:700,od:240,odl:420,org:`${ox}px ${oy}px`,keep:1,done:()=>{MENU.classList.add('off');if(view!=='menu')MENU.classList.remove('on');MENU.style.transform='';MENU.style.opacity='';MENU.style.transformOrigin=''}})}
 function openSplash(id,el){if(busy)return;busy=true;cur=id;view='splash';SFX.select();SFX.zoom();buzz();
  spSet(id,true);const r=el.getBoundingClientRect(),bot=$('.sp-bot',SP);SP.style.clipPath='';SP.classList.add('on');
- ghostFrom(r,17);fly(SP,{transform:'scale(.965)',opacity:0},{transform:'none',opacity:1},{d:640,od:300,odl:250});
+ ghostFrom(r,17);fly(SP,{transform:'scale(.965)',opacity:0},{transform:'none',opacity:1},{d:640,od:320,odl:40});
  bot.style.transition='none';bot.style.transform='translateY(110%)';void bot.offsetWidth;bot.style.transition=`transform .55s ${EZ} .28s`;bot.style.transform='none';
  menuOut(r);setTimeout(()=>{busy=false;const s=$('[data-a=start]',SP);s&&s.focus({preventScroll:true})},560)}
 SP.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||busy)return;b.dataset.a==='start'?startCh():goMenu()});
@@ -1689,7 +1682,7 @@ function ghostFrom(r,z){const sx=r.width/innerWidth,sy=r.height/innerHeight;GH.s
  GH.style.transition=`transform .62s ${EZ},border-radius .62s ${EZ},border-width .62s ${EZ},opacity .2s ease .62s`;GH.style.transform='none';GH.style.borderRadius='0px';GH.style.borderWidth='0px';GH.style.opacity='0';clearTimeout(GH._t);GH._t=setTimeout(()=>{GH.style.display='none'},900)}
 function ghostTo(r){GH.style.zIndex=19;const sx=r.width/innerWidth,sy=r.height/innerHeight;GH.style.transition='none';GH.style.transform='none';GH.style.borderRadius='0';GH.style.borderWidth='0';GH.style.opacity='1';GH.style.display='block';void GH.offsetWidth;
  GH.style.transition=`transform .68s ${EZ},border-radius .68s ${EZ},border-width .68s ${EZ},opacity .32s ease .34s`;GH.style.transform=toRect(r);GH.style.borderRadius=`${22/sx}px / ${22/sy}px`;GH.style.borderWidth=`${4/((sx+sy)/2)}px`;GH.style.opacity='0';clearTimeout(GH._t);GH._t=setTimeout(()=>{GH.style.display='none'},900)}
-function chEnter(){const r=chFrom;chFrom=null;if(r){ghostFrom(r,19);fly(CHV,{transform:'scale(.965)',opacity:0},{transform:'none',opacity:1},{d:640,od:300,odl:250})}else fly(CHV,{transform:'translateY(26px) scale(.985)',opacity:0},{transform:'none',opacity:1},{d:620,od:380});
+function chEnter(){const r=chFrom;chFrom=null;if(r){ghostFrom(r,19);fly(CHV,{transform:'scale(.965)',opacity:0},{transform:'none',opacity:1},{d:640,od:320,odl:40})}else fly(CHV,{transform:'translateY(26px) scale(.985)',opacity:0},{transform:'none',opacity:1},{d:620,od:380});
  if(MENU.classList.contains('on')&&!MENU.classList.contains('off'))menuOut(r)}
 function goMenu(){if(busy)return;NAV=[];updBack();closeOv(true);SFX.back();SFX.unzoom();const id=cur,from=view;view='menu';setHash('');musicPlay('menu');
  let el=$(`.tile[data-id="${id}"]`,PAGES);if(!el&&id==='settings')el=$('#wellL');if(!el&&id==='contact')el=$('#wellR');
@@ -1911,8 +1904,13 @@ C.awards={gh:['.tab:nth-child(2)','Switch shelves'],html:()=>`<div class="tabs i
  init:r=>{const box=$('#awb',r),cols=[['#e9a923','#c98a0e'],['#c9d2da','#8e9ba6'],['#e8a06a','#b7652c']];const T=()=>`<div class="shelf">${DIST.map((d,k)=>`<div class="tro" style="--i:${k}">${TROPHY(...cols[k%3===2?2:k%3===1?1:0])}<span>${d}</span></div>`).join('')}</div>`,Sc=()=>`<div class="shelf">${SCHOL.map((d,k)=>`<div class="tro" style="--i:${k}">${MEDAL.replace('class="medal"','style="width:64px;height:64px"')}<span>${d}</span></div>`).join('')}</div>`,Ce=()=>`<div class="lic">${CERTS.map(([n,iss,v],k)=>`<div class="lc" style="--i:${k}"><b>${n}</b><span>${iss}</span><span>${v}</span></div>`).join('')}</div>`;const show=i=>{if(i===0){box.innerHTML=`<h3 class="awh">Trophies <span class="chip b">${DIST.length}</span></h3>${T()}<h3 class="awh">Scholarships and grants <span class="chip b">${SCHOL.length}</span></h3>${Sc()}<h3 class="awh">Certifications <span class="chip b">${CERTS.length}</span></h3>${Ce()}`;box.scrollTop=0;return}i--;box.innerHTML=i===0?`<div class="shelf">${DIST.map((d,k)=>`<div class="tro" style="--i:${k}">${TROPHY(...cols[k%3===2?2:k%3===1?1:0])}<span>${d}</span></div>`).join('')}</div>`:i===1?`<div class="shelf">${SCHOL.map((d,k)=>`<div class="tro" style="--i:${k}">${MEDAL.replace('class="medal"','style="width:64px;height:64px"')}<span>${d}</span></div>`).join('')}</div>`:`<div class="lic">${CERTS.map(([n,iss,v],k)=>`<div class="lc" style="--i:${k}"><b>${n}</b><span>${iss}</span><span>${v}</span></div>`).join('')}</div>`;box.scrollTop=0};
   $$('.tab',r).forEach(b=>b.onclick=()=>{$$('.tab',r).forEach(x=>x.classList.toggle('on',x===b));SFX.tick();show(+b.dataset.t)});show(0)}};
 
-C.games={hint:'Work in progress · check back soon',html:()=>`<div class="scrolly fill"><div class="gmw"><div class="panel gmh in"><span class="chip g">Work in progress</span><h2 class="tt">Games</h2><p>A few small games are being built for this channel. They’ll show up here as they’re ready.</p></div><div class="gmg">${[['Game 1','In development','#6fd4f8','#1e8fd0'],['Game 2','Sketching ideas','#ffd96a','#e4a81c'],['Game 3','Coming later','#ff8c8c','#e0474f']].map(([t,d,a,b],i)=>`<div class="panel gmc in2" style="--i:${i};--c1:${a};--c2:${b}"><div class="gmd"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="url(#gm${i})"/><defs><radialGradient id="gm${i}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><circle cx="50" cy="50" r="10" fill="#fff"/><text x="50" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">?</text></svg></div><b>${t}</b><small>${d}</small><span class="gml">🔒 Locked</span></div>`).join('')}</div></div></div>`};
-C.news={gh:['.nwc .btn','Tap a story'],html:()=>`<div class="nw2"><div class="glb in">${(()=>{const u=uid();return `<svg viewBox="0 0 200 200"><defs><radialGradient id="o${u}" cx=".35" cy=".3"><stop offset="0" stop-color="#9be5fc"/><stop offset="1" stop-color="#1590cf"/></radialGradient><clipPath id="c${u}"><circle cx="100" cy="100" r="80"/></clipPath></defs><circle cx="100" cy="106" r="84" fill="rgba(0,60,100,.08)"/><circle cx="100" cy="100" r="80" fill="url(#o${u})"/><g clip-path="url(#c${u})"><g style="animation:land2 12s linear infinite"><path d="M10 70q20-14 40-2t30 0q10 20-10 28t-22 22q-18-8-28-24t-10-24zM120 50q24-8 44 6t6 30q-16 6-26-8t-24-28zM90 130q20-6 34 6t-4 30q-20-2-26-16t-4-20z" fill="#7cc142" opacity=".85"/><path d="M210 70q20-14 40-2t30 0q10 20-10 28t-22 22q-18-8-28-24t-10-24zM320 50q24-8 44 6t6 30q-16 6-26-8t-24-28zM290 130q20-6 34 6t-4 30q-20-2-26-16t-4-20z" fill="#7cc142" opacity=".85"/></g></g><g fill="none" stroke="#fff" stroke-width="1.6" opacity=".45"><ellipse class="a-mer" cx="100" cy="100" rx="32" ry="80"/><path d="M20 100h160M30 62h140M30 138h140"/></g><circle cx="74" cy="70" r="18" fill="#fff" opacity=".18"/></svg>`})()}</div><div class="nwg scrolly">${[...LI_POSTS.map(x=>({tag:'LinkedIn',h:x.h,d:x.d,t:x.t,pics:x.pics,url:x.url})),...NEWS,{tag:'LinkedIn',h:'Follow R.J. on LinkedIn for the latest posts',d:'linkedin.com/in/rjportacion',url:CONTACT.li,cta:'Open LinkedIn'}].map((n,i)=>`<div class="panel nwc${n.tag==='LinkedIn'?' li':''}" style="--i:${i}"><span class="chip ${n.tag==='Exploring'?'g':'b'}">${n.tag==='LinkedIn'?'<b class="lin">in</b> ':''}${n.tag}</span>${n.pics&&n.pics.length?`<div class="nwp">${n.pics.map((p,j)=>`<button class="nwi" data-pi="${i}:${j}" aria-label="Photo ${j+1} of ${n.pics.length}"><img src="${p}" alt="" loading="lazy"></button>`).join('')}</div>`:''}<h3>${n.h}</h3><p>${n.d}</p>${n.tag==='LinkedIn'&&n.t?`<p class="nwt">${n.t}</p>`:''}${n.url?`<a class="btn sm" href="${n.url}" target="_blank" rel="noopener">${n.cta||'Read the post'} ↗</a>`:n.go?`<button class="btn sm" data-go="${n.go[0]}">${n.go[1]} ›</button>`:''}</div>`).join('')}</div><div class="ticker"><div class="tk"><span>${TK}</span><span>${TK}</span></div></div></div><style>@keyframes land2{to{transform:translateX(-200px)}}</style>`,
+C.games={hint:'Tap a game to play',html:()=>`<div class="scrolly fill"><div class="gmw"><div class="panel gmh in"><span class="chip g">New game</span><h2 class="tt">Games</h2><p>Small games about the work R.J. does, playable right in your browser. More are on the way.</p></div><div class="gmg">${GAMES.map((x,i)=>`<div class="panel gmc in2${x.href?' gmp':''}" style="--i:${i}"><div class="gmd"><svg viewBox="0 0 100 100"><defs><radialGradient id="gm${i}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${x.a}"/><stop offset="1" stop-color="${x.b}"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#gm${i})"/>${x.href?'<path d="M14 50h72M50 14v72M24 24l52 52M76 24L24 76" stroke="rgba(255,255,255,.35)" stroke-width="2"/><circle cx="50" cy="50" r="12" fill="#fff"/><path d="M46 44l10 6-10 6z" fill="'+x.b+'"/>':'<circle cx="50" cy="50" r="10" fill="#fff"/><text x="50" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">?</text>'}</svg></div><b>${x.t}</b><small>${x.d}</small>${x.href?`<a class="btn sm gmb" href="${x.href}">▶ Play</a>`:'<span class="gml">🔒 Locked</span>'}</div>`).join('')}</div></div></div>`};
+/* Games list: to add a game, put it in games/<folder>/index.html and give it an href here */
+const GAMES=[
+ {t:'Bottoms Up',d:'Run a chip sample through RJ SEMI: cleave it, plate it with copper, and find out what your chip can power.',a:'#f0a46a',b:'#b5542a',href:'games/bottoms-up/'},
+ {t:'RJ’s Bobaria',d:'A boba shop game. In development.',a:'#ffd96a',b:'#e4a81c'},
+ {t:'Game 3',d:'Coming later',a:'#ff8c8c',b:'#e0474f'}];
+C.news={gh:['.nwc .btn','Tap a story'],html:()=>`<div class="nw2"><div class="glb in">${(()=>{const u=uid();return `<svg viewBox="0 0 200 200"><defs><radialGradient id="o${u}" cx=".35" cy=".3"><stop offset="0" stop-color="#9be5fc"/><stop offset="1" stop-color="#1590cf"/></radialGradient><clipPath id="c${u}"><circle cx="100" cy="100" r="80"/></clipPath></defs><circle cx="100" cy="106" r="84" fill="rgba(0,60,100,.08)"/><circle cx="100" cy="100" r="80" fill="url(#o${u})"/><g clip-path="url(#c${u})"><g style="animation:land2 12s linear infinite"><path d="M10 70q20-14 40-2t30 0q10 20-10 28t-22 22q-18-8-28-24t-10-24zM120 50q24-8 44 6t6 30q-16 6-26-8t-24-28zM90 130q20-6 34 6t-4 30q-20-2-26-16t-4-20z" fill="#7cc142" opacity=".85"/><path d="M210 70q20-14 40-2t30 0q10 20-10 28t-22 22q-18-8-28-24t-10-24zM320 50q24-8 44 6t6 30q-16 6-26-8t-24-28zM290 130q20-6 34 6t-4 30q-20-2-26-16t-4-20z" fill="#7cc142" opacity=".85"/></g></g><g fill="none" stroke="#fff" stroke-width="1.6" opacity=".45"><ellipse class="a-mer" cx="100" cy="100" rx="32" ry="80"/><path d="M20 100h160M30 62h140M30 138h140"/></g><circle cx="74" cy="70" r="18" fill="#fff" opacity=".18"/></svg>`})()}</div><div class="nwg scrolly">${[...LI_POSTS.map(x=>({tag:x.tag,post:1,h:x.h,d:x.d,t:x.t,pics:x.pics,url:x.url,cta:x.cta,go:x.go})),...NEWS,{tag:'LinkedIn',h:'Follow R.J. on LinkedIn for the latest posts',d:'linkedin.com/in/rjportacion',url:CONTACT.li,cta:'Open LinkedIn'}].map((n,i)=>`<div class="panel nwc${n.tag==='LinkedIn'?' li':''}" style="--i:${i}"><span class="chip ${n.tag==='Exploring'?'g':'b'}">${n.tag==='LinkedIn'?'<b class="lin">in</b> ':''}${n.tag}</span>${n.pics&&n.pics.length?`<div class="nwp">${n.pics.map((p,j)=>`<button class="nwi" data-pi="${i}:${j}" aria-label="Photo ${j+1} of ${n.pics.length}"><img src="${p}" alt="" loading="lazy"></button>`).join('')}</div>`:''}<h3>${n.h}</h3><p>${n.d}</p>${n.post&&n.t?`<p class="nwt">${n.t}</p>`:''}${n.url?`<a class="btn sm" href="${n.url}" target="_blank" rel="noopener">${n.cta||'Read the post'} ↗</a>`:n.go?`<button class="btn sm" data-go="${n.go[0]}">${n.go[1]} ›</button>`:''}</div>`).join('')}</div><div class="ticker"><div class="tk"><span>${TK}</span><span>${TK}</span></div></div></div><style>@keyframes land2{to{transform:translateX(-200px)}}</style>`,
  init:r=>{const L=[...LI_POSTS.map(x=>x.pics||[]),...NEWS.map(()=>[])];r.addEventListener('click',e=>{const b=e.target.closest('.nwi');if(!b)return;const [i,j]=b.dataset.pi.split(':').map(Number),P=L[i];let k=j;const o=document.createElement('div');o.className='nlb';const show=()=>{o.innerHTML=`<img src="${P[k]}" alt=""><div class="nlbb"><button class="btn sm" data-d="-1" ${P.length<2?'hidden':''}>‹</button><span>${k+1} / ${P.length}</span><button class="btn sm" data-d="1" ${P.length<2?'hidden':''}>›</button><button class="btn sm" data-x>Close</button></div>`};show();o.onclick=ev=>{const d=ev.target.closest('[data-d]');if(d){k=(k+ +d.dataset.d+P.length)%P.length;show();return}if(ev.target===o||ev.target.closest('[data-x]'))o.remove()};r.appendChild(o);try{SFX.select()}catch(_){}})}};
 
 C.contact={gh:['#cp','Copy my email'],html:()=>`<div class="scrolly fill" style="padding-top:6px"><div class="panel letter in" style="position:relative"><div class="stamp">${img3('rjhead',RJ,{mode:'head',w:120,h:120,yaw:.3})}</div><svg class="plane" viewBox="0 0 60 40" aria-hidden="true"><path d="M2 20L58 4L36 36L28 24Z" fill="#fff" stroke="#34bdef" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 24L58 4" stroke="#34bdef" stroke-width="2"/></svg><p class="to">To: You · From: R.J.</p><h2 class="tt" style="margin:10px 100px 16px 0">${CONTACT.lede}</h2><div class="lrow"><span class="lb">Email</span><a class="sel" href="mailto:${CONTACT.email}">${CONTACT.email}</a><button class="btn sm" id="cp">Copy</button></div><div class="lrow"><span class="lb">LinkedIn</span><a href="${CONTACT.li}" target="_blank" rel="noopener">linkedin.com/in/rjportacion</a></div><div class="lrow"><span class="lb">Location</span><b style="color:#555b61">${CONTACT.loc}</b></div><div class="lrow"><a class="btn pri" href="${PDF}" target="_blank" rel="noopener">Download resume PDF</a></div></div></div>`,
@@ -2046,7 +2044,7 @@ function bake(parts,tag){const G=new Map();for(const p of parts){const key=p.c.m
    for(let j=0;j<g.i.length;j++)I.push(g.i[j]+nv);nv+=vc}flush()}return out}
 /* adaptive resolution: drop render scale when frames run slow */
 const GLQ={max:1.5,acc:0,n:0,last:0};const DPR=()=>Math.min(GLQ.max,devicePixelRatio||1);
-(function q(now){requestAnimationFrame(q);if(GLQ.last){const d=now-GLQ.last;if(d<200){GLQ.acc+=d;GLQ.n++}}GLQ.last=now;if(GLQ.n>=90){const avg=GLQ.acc/GLQ.n;if(avg>24&&GLQ.max>1)GLQ.max=Math.max(1,GLQ.max-.25);else if(avg<14&&GLQ.max<DPR())GLQ.max=Math.min(2,GLQ.max+.25);GLQ.acc=0;GLQ.n=0}})(0);
+(function q(now){requestAnimationFrame(q);if(GLQ.last){const d=now-GLQ.last;if(d<200){GLQ.acc+=d;GLQ.n++}}GLQ.last=now;if(GLQ.n>=90){const avg=GLQ.acc/GLQ.n;const top=Math.min(1.5,devicePixelRatio||1);if(avg>20&&GLQ.max>.75)GLQ.max=Math.max(.75,Math.min(GLQ.max,top)-.25);else if(avg<15.5&&GLQ.max<top)GLQ.max=Math.min(top,GLQ.max+.25);GLQ.acc=0;GLQ.n=0}})(0);
 const TITLE=(()=>{
  const EL=$('#title'),cv=$('#tcv'),logo=$('#tlogo');let X=null,raf=0,on=false,last=0,T=0,mx=.5,my=.5,sx=0,sy=0,hopT=9,cheer=0,leaving=false;
  /* logo letters */
@@ -3148,7 +3146,7 @@ const WS=(()=>{const CV=document.createElement('canvas');let X=null;try{X=GL3(CV
   handshake:[1.95,.3,.42,[.12,.62,.3]],wayfair:[2.0,.3,.42,[.12,.62,.3]],ignite:[.58,.7,1.15,[1.6,0,0]],rhsa:[.25,.62,.9],amb:[.66,.9,.95],shah:[.06,.72,.95],tfc:[.04,.42,.92,[0,.5,0]],symp:[.62,.62,.95]};
  const topCam=(k,w,h,tm=0,vo)=>{const dp=DP[k]||0,a=w/h,zc=-dp/2-.55-dp*.25,v=vo||VW[k]||[.26,.93,1],o=v[3]||[0,0,0],dist=((a>2.4?10.6:a>1.9?12:16.5)+dp*1.7)*v[2],zt=(a>1.9?zc:zc-.45)+o[2],yaw=v[0]+.07*Math.sin(tm*.13+v[0]*9),pc=v[1],t=[-.1+o[0],.4+o[1],zt];
   return {t,e:[t[0]+dist*Math.sin(yaw)*Math.cos(pc),t[1]+dist*Math.sin(pc),t[2]+dist*Math.cos(yaw)*Math.cos(pc)],f:.5}};
- const loop=()=>{requestAnimationFrame(loop);if(!X||document.hidden||view!=='ch')return;if((loop.k=(loop.k||0)+1)%2)return;
+ const loop=()=>{requestAnimationFrame(loop);if(!X||document.hidden||view!=='ch')return;if((loop.k=(loop.k||0)+1)%2&&GLQ.max<1)return;
   const cs=$$('.slide.act canvas.wscv,.wall canvas.wscv');if(!cs.length)return;const now=performance.now()/1000;
   for(const c of cs){try{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width<20)continue;const f=S[c.dataset.scn];if(!f)continue;const d=Math.min(1.25,DPR()),w=Math.round(r.width*d),h=Math.round(r.height*d);
    if(CV.width!==w||CV.height!==h){CV.width=w;CV.height=h}if(c.width!==w||c.height!==h){c.width=w;c.height=h}if(!c._lr||now-c._lr>.6)c._t0=now;c._lr=now;LFL=null;const sc=f(now-c._t0+.01);
@@ -3232,6 +3230,12 @@ const crPost=(x2,VPm,w,h,sc,CAMx)=>{const al=Math.max(0,Math.min(1,((CRS.pcW||0)
  requestAnimationFrame(loop);return {S,who,POSE,RJ,gcq:()=>GCQ(),stq:()=>STQ(),rgq:()=>RGQ(),hsq:()=>HSQ(),bhq:()=>BHQ(),bhs:()=>BHS,wgq:()=>WGQ(),wgs:()=>WGS,crs:()=>CRS,ik,handAt,dg:()=>[Object.keys(DGEO).length,BKN],amq:()=>AMQ5(),crq:()=>CRQ(),shot:(k,c,t=1.3)=>{LFL=null;const sc=S[k](t);if(CV.width!==c.width||CV.height!==c.height){CV.width=c.width;CV.height=c.height}const CAMs=sc.cam&&sc.cam.own?sc.cam:topCam(k,c.width,c.height,t,sc.cam&&sc.cam.vw),VPs=render(X,{near:sc.near||1,cam:CAMs,ex:sc.ex,chars:sc.chars,gf:LFL,fog:sc.fog||[.9,.95,1,0],ldir:sc.ldir,far:90});const x2=c.getContext('2d');x2.clearRect(0,0,c.width,c.height);x2.drawImage(CV,0,0);if(k==='ignite')ignPost(x2,VPs,c.width,c.height,sc,CAMs,t);if(k==='amat')amPost(x2,VPs,c.width,c.height,sc,CAMs);if(k==='nanofab')crPost(x2,VPs,c.width,c.height,sc,CAMs);if(k==='wang')wgPost(x2,VPs,c.width,c.height,sc,CAMs);if(k==='bhuiyan')bhPost(x2,VPs,c.width,c.height,sc,CAMs);if(WPOST[k])WPOST[k](x2,VPs,c.width,c.height,sc,CAMs)}}})();
 
 window.__WS=WS;window.__AMQ5=()=>{};
+/* prewarm: bake each Experience/Work scene's static geometry and upload it to the GPU during idle time,
+   so opening those channels later doesn't stall on first render */
+(()=>{const q=Object.keys(WS.S),cv=document.createElement('canvas');cv.width=48;cv.height=32;
+ const sched=()=>{if(!q.length)return;'requestIdleCallback' in window?requestIdleCallback(step,{timeout:3000}):setTimeout(step,250)};
+ const step=dl=>{if(document.hidden){setTimeout(sched,1000);return}if(dl&&dl.timeRemaining&&dl.timeRemaining()<10&&!dl.didTimeout){sched();return}const k=q.shift();try{WS.shot(k,cv,0)}catch(e){}setTimeout(sched,60)};
+ addEventListener('load',()=>setTimeout(sched,3500))})();
 /* ================= intro ================= */
 let introT=[];
 function runIntro(){introT.forEach(clearTimeout);closeOv(true);view='intro';cur=null;musicStop();[SP,CHV,MENU].forEach(x=>x.classList.remove('on'));TITLE.hide();QV.classList.remove('on');introT=[];TITLE.prewarm();RJIN.start(()=>TITLE.show())}
