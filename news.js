@@ -28,6 +28,15 @@ window.SITE_NEWS = {
       label: 'New game',
       date: 'Dec 2026',
       place: 'rojann.com',
+      title: 'Lucky 37 Casino is open',
+      text: 'Fifteen games under one roof: blackjack, baccarat, roulette, craps, three slot machines, video poker, chess, billiards and more. Everything runs on play money, and the house banker spots you another $1,000 whenever you go broke.',
+      goTo: 'games',
+      button: 'Play Lucky 37 Casino',
+    },
+    {
+      label: 'New game',
+      date: 'Dec 2026',
+      place: 'rojann.com',
       title: 'Bottoms Up is live: a chip-making mini game',
       text: 'Run a chip sample through RJ SEMI, a made-up fab: cleave it, plate it with copper, and find out what your chip can power. Play it in the Games channel.',
       goTo: 'games',
@@ -77,7 +86,8 @@ window.SITE_NEWS = {
   ],
 
   ticker: [
-    'New in Games: Bottoms Up, a chip-making mini game',
+    'New in Games: Lucky 37 Casino, fifteen games on play money',
+    'Also in Games: Bottoms Up, a chip-making mini game',
     'Looking for summer/fall 2027 co-ops in semiconductor process, packaging or equipment engineering',
     'Incoming nanofabrication engineer at UMass Lowell Core Research Facilities (Jan 2027)',
     'Applied Materials co-op: wafer fill time cut 50%',
