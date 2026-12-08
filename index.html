@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><script>if(!location.hash)document.documentElement.className="boot"</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>RJ's Portfolio</title>
 <script src="news.js"></script>
 <meta name="description" content="Portfolio of Rojann (R.J.) Portacion, computer engineering student at UMass Lowell working in semiconductor process engineering. Resume, Applied Materials co-op, research, projects and contact.">
 <meta name="author" content="Rojann (R.J.) Portacion">
 <link rel="canonical" href="https://rojann.com/">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RJ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#34bdef">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RJ's Portfolio">
@@ -28,6 +31,12 @@
    LAYOUT: 4x3 channel grid (two 2x3 pages on phones); each channel is a full-screen console screen with a title tab and a bottom bar. */
 :root{color-scheme:light;--blue:#34bdef;--blue2:#149fd8;--ink:#4b5056;--ink2:#6f757b;--mute:#9aa0a6;--bd:#cfd4d8;--sp:cubic-bezier(.3,1.55,.5,1);--eo:cubic-bezier(.2,.9,.25,1)}
 *{box-sizing:border-box;min-width:0}
+/* home-screen app: the page runs under a see-through status bar; the menu and channels sit inside the safe area.
+   Keeping the page the same size in both orientations stops iPhones from registering taps too high after a turn. */
+#menu,#splash,#ch,#qv{top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px);left:env(safe-area-inset-left,0px)}
+body::after{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#149fd8;z-index:200;pointer-events:none}
+/* lite graphics: drop the full-screen TV filter and frosted glass, the two costliest effects on integrated GPUs */
+.lite #crt{display:none!important}.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html,body{height:100%;margin:0}
 html.boot,html.boot body{background:#e60012}html.boot #rjin{opacity:1;visibility:visible;transition:none}
 body{background:#eef3f6;color:var(--ink);font:500 16px/1.5 "Fredoka",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -54,6 +63,7 @@ a{color:var(--blue2)}
 #menu.lsq .tile{aspect-ratio:1.6}
 #menu.lsq .pages{width:min(96vw,calc((100svh - 118px)/2*1.6*4 + 70px))}
 #menu.lsq #bar{--k:.46}
+#menu.lsq .clock{bottom:calc(20px*var(--k))}#menu.lsq .clock .t{display:inline-block;vertical-align:middle;font-size:calc(46px*var(--k))}#menu.lsq .clock .d{vertical-align:middle;margin:0 0 0 8px;font-size:calc(16px*var(--k))}
 #menu.lsq .arr{display:none}
 #menu.lsq #dots{margin-top:2px}
 #menu.pt4 .pages{width:min(94vw,calc((100svh - 236px)*.65 + 28px))}
@@ -182,18 +192,18 @@ a{color:var(--blue2)}
 
 /* console bar */
 #bar{--k:1;flex:none;position:relative;height:calc(150px*var(--k))}
-.bp{position:absolute;bottom:0;width:calc(240px*var(--k));height:100%}
-.bp.l{left:0}.bp.r{right:0;transform:scaleX(-1)}
-.bc{position:absolute;bottom:0;left:calc(240px*var(--k) - 1px);right:calc(240px*var(--k) - 1px);height:calc(88px*var(--k) + 1.5px);background:linear-gradient(#eff1f2,#d9dcdf);border-top:3px solid #c3c8cd}
+#barsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 -3px 10px rgba(20,70,110,.07))}
+
+
 .well{position:absolute;bottom:calc(10px*var(--k));width:calc(112px*var(--k));height:calc(112px*var(--k));border-radius:50%;border:3px solid #c3c9ce;background:radial-gradient(circle at 50% 30%,#fff,#e6eaed 75%);box-shadow:inset 0 0 0 calc(6px*var(--k)) #fff,inset 0 -6px 12px rgba(0,0,0,.05),0 2px 0 #fff;cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .25s var(--sp),border-color .15s,box-shadow .2s}
 .well.l{left:calc(54px*var(--k))}.well.r{right:calc(54px*var(--k))}
 .well:hover,.well:focus-visible{border-color:var(--blue);transform:scale(1.07);box-shadow:inset 0 0 0 calc(6px*var(--k)) #fff,0 0 0 6px rgba(52,189,239,.25);outline:none}
 .well svg{width:52%;height:52%}
-.clock{position:absolute;left:50%;bottom:calc(16px*var(--k));transform:translateX(-50%);text-align:center;color:#8f959b;line-height:1;white-space:nowrap}
-.clock .t{font-size:calc(52px*var(--k));font-weight:300;letter-spacing:.02em}
-.clock .ap{font-size:calc(17px*var(--k));font-weight:700;margin-left:6px}
-.clock .d{font-size:calc(18px*var(--k));font-weight:700;margin-top:calc(8px*var(--k));color:#a3a8ad}
-.colon{animation:breathe 2s steps(1) infinite}
+.clock{position:absolute;left:50%;bottom:calc(13px*var(--k));transform:translateX(-50%);text-align:center;color:#7d858c;line-height:1;white-space:nowrap}
+.clock .t{line-height:.9;font-size:calc(40px*var(--k));font-weight:500;letter-spacing:.01em;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #fff}.clock .colon{color:var(--blue);margin:0 .04em;position:relative;top:-.06em}
+.clock .ap{font-size:calc(14px*var(--k));font-weight:700;margin-left:calc(6px*var(--k));color:#9aa3aa;letter-spacing:.06em}
+.clock .d{display:inline-block;font-size:calc(12px*var(--k));line-height:1;font-weight:700;margin-top:calc(7px*var(--k));padding:calc(4px*var(--k)) calc(11px*var(--k));border-radius:99px;color:#1e8fd0;background:#fff;box-shadow:0 0 0 1.5px #d4e9f4,0 2px 6px rgba(30,140,200,.12);letter-spacing:.08em;text-transform:uppercase}
+.colon{animation:cblink 2s ease-in-out infinite}@keyframes cblink{0%,100%{opacity:1}50%{opacity:.25}}
 
 /* splash */
 #splash{z-index:18;display:flex;flex-direction:column;opacity:1;background:repeating-linear-gradient(180deg,#f9f9f7 0 7px,#efefed 7px 8px)}
@@ -936,6 +946,11 @@ body[data-cur=p] #cursor .cp,body[data-cur=h] #cursor .ch,body[data-cur=o] #curs
 .wtag i{width:8px;height:8px;border-radius:50%;background:#ff4d5e;animation:tblink 1.4s ease-in-out infinite}
 </style></head>
 <body>
+<noscript><div style="max-width:640px;margin:40px auto;padding:24px;font:16px/1.5 system-ui,sans-serif;color:#333;background:#fff;border-radius:16px">
+<h1 style="margin-top:0">Rojann (R.J.) Portacion</h1>
+<p>Computer engineering student at UMass Lowell working in semiconductor process engineering: copper electroplating co-op at Applied Materials, and incoming nanofabrication engineering intern at the UMass Lowell Core Research Facilities.</p>
+<p>This portfolio is interactive and needs JavaScript. You can still read my <a href="RJ_Portacion_Resume.pdf">resume (PDF)</a> or find me on <a href="https://www.linkedin.com/in/rjportacion">LinkedIn</a>.</p>
+</div></noscript>
 <div id="bg"></div>
 <svg id="rjstar" viewBox="-60 -60 120 120" aria-hidden="true"><path d="M0.00 -50.00 L12.34 -16.99 L47.55 -15.45 L19.97 6.49 L29.39 40.45 L0.00 21.00 L-29.39 40.45 L-19.97 6.49 L-47.55 -15.45 L-12.34 -16.99Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><section id="rjin" class="scr" aria-label="Intro"><div class="rjz"><canvas id="rjcv"></canvas>
  <div class="rjlogo"><svg viewBox="0 0 400 220" aria-label="RJ"><rect class="rjtrack" x="18" y="26" width="364" height="168" rx="84" fill="none" stroke="#fff" stroke-width="13"/>
@@ -973,9 +988,7 @@ body[data-cur=p] #cursor .cp,body[data-cur=h] #cursor .ch,body[data-cur=o] #curs
   <button class="arr r" id="next" aria-label="Next page"></button>
  </div>
  <footer id="bar">
-  <svg class="bp l" viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="bgr" x1="0" y1="0" x2="0" y2="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f7f8f9"/><stop offset=".41" stop-color="#eff1f2"/><stop offset="1" stop-color="#d9dcdf"/></linearGradient></defs><path d="M0 150V62H28Q40 62 44 52A73.4 73.4 0 0 1 176 52Q180 62 192 62H242V150Z" fill="url(#bgr)"/><path d="M-2 62H28Q40 62 44 52A73.4 73.4 0 0 1 176 52Q180 62 192 62H242" fill="none" stroke="#c3c8cd" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M-2 65H28Q42 65 47 54A70 70 0 0 1 173 54Q178 65 192 65H242" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-  <div class="bc"></div>
-  <svg class="bp r" viewBox="0 0 240 150" aria-hidden="true"><path d="M0 150V62H28Q40 62 44 52A73.4 73.4 0 0 1 176 52Q180 62 192 62H242V150Z" fill="url(#bgr)"/><path d="M-2 62H28Q40 62 44 52A73.4 73.4 0 0 1 176 52Q180 62 192 62H242" fill="none" stroke="#c3c8cd" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M-2 65H28Q42 65 47 54A70 70 0 0 1 173 54Q178 65 192 65H242" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+  <svg id="barsvg" aria-hidden="true"><defs><linearGradient id="bgr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfeff"/><stop offset=".4" stop-color="#eef2f5"/><stop offset="1" stop-color="#d8dfe5"/></linearGradient><linearGradient id="bln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c7d0d7"/><stop offset=".5" stop-color="#9fd8f1"/><stop offset="1" stop-color="#c7d0d7"/></linearGradient><clipPath id="bclip"><path id="bclp"/></clipPath></defs><path id="bfill" fill="url(#bgr2)"/><path id="bhi" fill="none" stroke="#fff" stroke-width="2.5" clip-path="url(#bclip)"/><path id="bline" fill="none" stroke="url(#bln)" stroke-width="2.5"/></svg>
   <button class="well l" id="wellL" aria-label="Settings"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="16" fill="none" stroke="#8f979e" stroke-width="7" stroke-dasharray="6.3 6.3"/><circle cx="28" cy="28" r="13" fill="#8f979e"/><circle cx="28" cy="28" r="5.5" fill="#fff"/></svg></button>
   <div class="clock"><div class="t"><span id="hh">3</span><span class="colon">:</span><span id="mm">00</span><span class="ap" id="ap">PM</span></div><div class="d" id="dd">Thu 12/3</div></div>
   <button class="well r" id="wellR" aria-label="Message board"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="13" width="44" height="31" rx="5" fill="#fff" stroke="#8f979e" stroke-width="3"/><path d="M8 16l20 15 20-15" fill="none" stroke="#34bdef" stroke-width="3.5" stroke-linejoin="round"/><circle cx="47" cy="14" r="6.5" fill="#ff5a4e" class="a-pulse"/></svg></button>
@@ -999,6 +1012,19 @@ body[data-cur=p] #cursor .cp,body[data-cur=h] #cursor .ch,body[data-cur=o] #curs
 
 <script>
 {
+/* ================= graphics tier: Full by default. 'auto' (chosen in Settings) picks lite on weak machines (few cores, little memory, basic
+   integrated or software GPUs) and also drops to lite if frames stay slow at the lowest resolution.
+   Lite = resolution capped at 1x, no antialiasing, 3D at 30 fps, no TV filter or frosted glass. ================= */
+const PERF=(()=>{let mode='full',weak=false,gpu='';try{mode=localStorage.getItem('rj-gfx')||'full'}catch(e){}
+ try{const c=document.createElement('canvas'),g=c.getContext('webgl');const e=g&&g.getExtension('WEBGL_debug_renderer_info');gpu=e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';const l=g&&g.getExtension('WEBGL_lose_context');l&&l.loseContext()}catch(e){}
+ const hc=navigator.hardwareConcurrency||8,dm=navigator.deviceMemory||8,big=screen.width*screen.height*Math.pow(devicePixelRatio||1,2);
+ if(hc<=4||dm<=4||/SwiftShader|llvmpipe|Software|Basic Render/i.test(gpu)||(/Intel/i.test(gpu)&&(!/Iris|Arc/i.test(gpu)||big>5e6)))weak=true;
+ const P={gpu,get mode(){return mode},get lite(){return mode==='lite'||(mode==='auto'&&weak)},
+  set(m){mode=m;try{localStorage.setItem('rj-gfx',m)}catch(e){}P.apply()},
+  demote(){if(mode==='auto'&&!weak){weak=true;P.apply();try{toast('Switched to lighter graphics to keep things smooth.')}catch(e){}}},
+  apply(){document.documentElement.classList.toggle('lite',P.lite);try{GLQ.max=Math.min(GLQ.max,P.lite?1:1.5);if(!P.lite)GLQ.max=Math.min(1.5,devicePixelRatio||1)}catch(e){}},
+  skip(o){return P.lite&&((o.k=(o.k||0)+1)%2===1)}};
+ document.documentElement.classList.toggle('lite',P.lite);return P})();
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 let U=0;const uid=()=>'u'+(++U);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1057,7 +1083,8 @@ const RS=[
 /* News lives in news.js (window.SITE_NEWS) so posts can be added without touching this file */
 const SNEWS=window.SITE_NEWS||{},nesc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const NEWS=(SNEWS.highlights||[]).map(x=>({tag:nesc(x.label||'News'),h:nesc(x.title),d:nesc(x.when),t:nesc(x.text),go:x.goTo?[nesc(x.goTo),nesc(x.button||'Open')]:null}));
-const LI_POSTS=(SNEWS.posts||[]).map(x=>({tag:nesc(x.label||'LinkedIn'),d:nesc([x.date,x.place].filter(Boolean).join(' · ')),h:nesc(x.title),t:nesc(x.text),url:nesc(x.link||''),cta:x.button?nesc(x.button):null,go:x.goTo?[nesc(x.goTo),nesc(x.button||'Open')]:null,pics:(x.photos||[]).map(nesc)}));
+/* career posts always lead, then life, then site/game news; file order is kept inside each group */
+const NK={career:0,life:1,site:2},LI_POSTS=(SNEWS.posts||[]).map((x,i)=>[x,i]).sort((a,b)=>((NK[a[0].kind||(a[0].goTo?'site':'career')]??0)-(NK[b[0].kind||(b[0].goTo?'site':'career')]??0))||a[1]-b[1]).map(([x])=>x).map(x=>({tag:nesc(x.label||'LinkedIn'),d:nesc([x.date,x.place].filter(Boolean).join(' · ')),h:nesc(x.title),t:nesc(x.text),url:nesc(x.link||''),cta:x.button?nesc(x.button):null,go:x.goTo?[nesc(x.goTo),nesc(x.button||'Open')]:null,pics:(x.photos||[]).map(nesc)}));
 const TK=(SNEWS.ticker&&SNEWS.ticker.length?SNEWS.ticker.map(nesc).join('   ·   '):'Looking for summer/fall 2027 co-ops')+'   ·   ';
 const ROLES=[
  {fit:'clean',t:'Process engineer',d:'Cu electroplating co-op at Applied Materials',go:'experience'},
@@ -1210,7 +1237,7 @@ const GFS='precision mediump float;uniform float K,A;uniform vec3 FC;varying vec
 const LDIR=V3.nrm([.45,.85,.6]);
 /* geometry is generated once on the CPU and shared by every GL context; each context only uploads it */
 const GCPU={};
-function GL3(cv,pres){let gl=null;try{gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:!!pres})}catch(e){}if(!gl)return null;
+function GL3(cv,pres){let gl=null;try{gl=cv.getContext('webgl',{antialias:!PERF.lite,alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:!!pres})}catch(e){}if(!gl)return null;
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
  const pg=(v,f,u)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);const o={p,ap:gl.getAttribLocation(p,'p'),an:gl.getAttribLocation(p,'n')};u.forEach(k=>o[k]=gl.getUniformLocation(p,k));return o};
  let P,Q;try{P=pg(VS,FS,['M','VP','Nm','C','E','L','A','Sp','Rm','Fg']);Q=pg(GVS,GFS,['FC','M','VP','K','A'])}catch(e){return null}
@@ -1642,7 +1669,7 @@ const SCN={
  work:t=>{const B=MM(mT(-.65,-.85,0),mY(t*.4)),ex=[Pp('tea',mm(B,mS(.48)),[.89,.74,.55],1,.4)];for(let i=0;i<7;i++){const a=i*2.4,r=.17+(i%2)*.08;ex.push(Pp('sph',mm(B,MM(mT(Math.cos(a)*r,.07+Math.abs(Math.sin(t*3+i))*.04+(i>4?.12:0),Math.sin(a)*r),mS(.07))),[.18,.12,.1],1,1))}ex.push(Pp('cyl',mm(B,cylAB([.08,.3,0],[.2,1.15,.05],.04)),[1,.48,.66],1,.6),Pp('bcup',mm(B,mS(.5)),[.95,.97,1],.32,1.4,.8),Pp('dome',mm(B,MM(mT(0,.7,0),mS(.47,.12,.47))),[.95,.97,1],.45,1.2));const C=MM(mT(.75,-.55,0),mY(-.5+Math.sin(t*.9)*.25),mZ(Math.sin(t*1.7)*.05));ex.push(Pp('box',mm(C,mS(.5,.34,.16)),[.48,.32,.2],1,.5),Pp('box',mm(C,MM(mT(0,.2,0),mS(.505,.06,.165))),[.56,.38,.25],1,.5),Pp('tor13',mm(C,MM(mT(0,.42,0),mS(.15,.11,.15))),[.36,.23,.14],1,.6),Pp('box',mm(C,MM(mT(0,.08,.165),mS(.06,.05,.01))),[1,.78,.24],1,1.2));return {cam:{e:[0,.45,4.7],t:[0,-.15,0],f:.55},ex}}};
 let M3=null;const MCV=document.createElement('canvas');try{M3=GL3(MCV,false)}catch(e){M3=null}
 const T0=performance.now(),TT=[];
-function m3loop(now){requestAnimationFrame(m3loop);if(!M3||document.hidden)return;const menu=$('#menu');if(!menu.classList.contains('on')||menu.classList.contains('off'))return;if((m3loop.k=(m3loop.k||0)+1)%2&&GLQ.max<1)return;
+function m3loop(now){requestAnimationFrame(m3loop);if(!M3||document.hidden)return;const menu=$('#menu');if(!menu.classList.contains('on')||menu.classList.contains('off'))return;if((m3loop.k=(m3loop.k||0)+1)%2&&(GLQ.max<1||PERF.lite))return;
  const d=DPR(),t=(now-T0)/1000,pr=$('#pages').getBoundingClientRect(),dtm=Math.min(.05,(now-(m3loop.l||now))/1000);m3loop.l=now;
  const vis=[];$$('#pages .tile').forEach((tile,i)=>{const cv=tile.querySelector('.tcv');if(!cv)return;const r=tile.getBoundingClientRect();if(r.right<pr.left-4||r.left>pr.right+4||r.width<10)return;const f=SCN[tile.dataset.id];if(!f)return;const w=Math.max(2,Math.round(cv.offsetWidth*d)),h=Math.max(2,Math.round(cv.offsetHeight*d));vis.push({tile,i,cv,f,w,h})});
  if(!vis.length)return;let AW=0,AH=0;vis.forEach(v=>{v.x=AW;AW+=v.w+2;AH=Math.max(AH,v.h)});if(MCV.width<AW||MCV.height<AH){MCV.width=Math.max(MCV.width,AW);MCV.height=Math.max(MCV.height,AH)}
@@ -1653,7 +1680,7 @@ requestAnimationFrame(m3loop);
 /* one persistent GL context for the channel preview, reused every time (creating a context per open caused a stall + blank card) */
 let SPX=null,SPCV=null;
 function spLive(id,box){const f=SCN[id];if(!f)return null;if(!SPX){SPCV=document.createElement('canvas');SPCV.className='spcv';SPX=GL3(SPCV,false);if(!SPX){SPCV=null;return null}}const cv=SPCV,X=SPX;cv.style.opacity='0';box.appendChild(cv);let raf=0,n=0;const t0=performance.now();
- const loop=now=>{const d=DPR();const w=Math.max(2,Math.round(cv.offsetWidth*d)),h=Math.max(2,Math.round(cv.offsetHeight*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}render(X,f((now-t0)/1000+2));if(++n===2)cv.style.opacity='1';raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
+ const loop=now=>{if(PERF.skip(loop)&&n>2){raf=requestAnimationFrame(loop);return}const d=DPR();const w=Math.max(2,Math.round(cv.offsetWidth*d)),h=Math.max(2,Math.round(cv.offsetHeight*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}render(X,f((now-t0)/1000+2));if(++n===2)cv.style.opacity='1';raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
  return ()=>{cancelAnimationFrame(raf);cv.remove()}}
 
 const CH=[['resume','Resume','One page, plus the PDF.'],['experience','Experience','Applied Materials, two research labs, and what’s next.'],['projects','Projects','Seven cases on the shelf.'],['news','News','What’s new and what’s next.'],['games','Games','Little games to play, right in your browser.'],['plaza','Plaza','Make your own Mii and hang out with every R.J.'],['research','Research','Two lab posters you can zoom into.'],['skills','Skills','Process, metrology, chips, hardware and code.'],['work','Work History','Registrar, AI fellowship, Gong Cha, Staples.'],['leadership','Leadership','IGNITE, peer leading and more.'],['education','Education','UMass Lowell, Computer Engineering.'],['awards','Awards & Certs','Trophies, scholarships and certifications.']];
@@ -1733,7 +1760,12 @@ $('#dots').onclick=e=>{const b=e.target.closest('[data-pg]');if(b)toPage(+b.data
 let mq=LAY();
 addEventListener('resize',()=>{const m=LAY();if(m!==mq){mq=m;buildPages()}});
 PAGES.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t&&view==='menu')openSplash(t.dataset.id,t)});
-function tick(){const d=new Date();let h=d.getHours();$('#ap').textContent=h<12?'AM':'PM';h=h%12||12;$('#hh').textContent=h;$('#mm').textContent=String(d.getMinutes()).padStart(2,'0');$('#dd').textContent=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+(d.getMonth()+1)+'/'+d.getDate()}
+function drawBar(){const B=$('#bar'),sv=$('#barsvg');if(!B||!sv)return;const W=B.clientWidth,H=B.clientHeight,k=H/150;if(!W||!H)return;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const y0=62*k,cy=H-10*k-56*k,R=72*k,dy=cy-y0,dx=Math.sqrt(Math.max(0,R*R-dy*dy)),py=y0-7*k,dx2=Math.sqrt(Math.max(0,R*R-(cy-py)**2)),f=16*k,cxs=[110*k,W-110*k];
+ let d=`M-4 ${y0}`;for(const cx of cxs)d+=`L${cx-dx-f} ${y0}Q${cx-dx} ${y0} ${cx-dx2} ${py}A${R} ${R} 0 0 1 ${cx+dx2} ${py}Q${cx+dx} ${y0} ${cx+dx+f} ${y0}`;d+=`L${W+4} ${y0}`;
+ $('#bline').setAttribute('d',d);$('#bhi').setAttribute('d',d);$('#bhi').setAttribute('transform','translate(0 2.6)');const full=d+`L${W+4} ${H+4}L-4 ${H+4}Z`;$('#bfill').setAttribute('d',full);$('#bclp').setAttribute('d',full)}
+try{new ResizeObserver(drawBar).observe($('#bar'))}catch(e){addEventListener('resize',drawBar)}
+function tick(){const d=new Date();let h=d.getHours();$('#ap').textContent=h<12?'AM':'PM';h=h%12||12;$('#hh').textContent=h;$('#mm').textContent=String(d.getMinutes()).padStart(2,'0');$('#dd').textContent=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' · '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getDate()}
 
 /* ================= transitions ================= */
 const inset=r=>`inset(${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px round 22px)`;
@@ -1795,7 +1827,7 @@ const GDONE={};let ghostT=0;const HANDG=$('#cursor .cp').outerHTML.replace('clas
 function ghostSet(){clearTimeout(ghostT);const o=$('#ghost');o&&o.remove();const g=C[cur]&&C[cur].gh;if(!g||GDONE[cur])return;ghostT=setTimeout(()=>{if(view!=='ch'||GDONE[cur]||ovOpen)return;const el=$(g[0],BODY);if(!el)return;const b=el.getBoundingClientRect(),bb=BODY.getBoundingClientRect(),d=document.createElement('div');d.id='ghost';d.style.left=(b.left-bb.left+b.width*(g[2]===undefined?.5:g[2]))+'px';d.style.top=(b.top-bb.top+b.height*(g[3]===undefined?.5:g[3]))+'px';d.innerHTML=`<span class="gr"></span><svg viewBox="0 0 48 56" class="gh">${HANDG}</svg><b>${g[1]}</b>`;BODY.appendChild(d);const lb=$('b',d),lr=lb.getBoundingClientRect(),br=BODY.getBoundingClientRect();if(lr.right>br.right-10){lb.style.left='auto';lb.style.right='26px'}if(lr.bottom>br.bottom-10)lb.style.top='-44px'},1500)}
 $('#chbody').addEventListener('pointerdown',()=>{if(cur)GDONE[cur]=1;const o=$('#ghost');o&&o.remove()},true);
 const FXC=document.createElement('canvas');FXC.id='fx';document.body.appendChild(FXC);const fxc=FXC.getContext('2d');let PTS=[],fxr=0;
-function burst(x,y,n=12){for(let i=0;i<n;i++){const a=rnd(0,TAU),v=rnd(140,340);PTS.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-90,l:1,c:pick(['#34bdef','#ffc83d','#ff6f8d','#7cc142','#ffffff']),s:rnd(3,6.5),st:Math.random()<.45,r:rnd(0,6)})}if(!fxr)fxr=requestAnimationFrame(fxLoop)}
+function burst(x,y,n=12){const bo=document.body.getBoundingClientRect();x-=bo.left;y-=bo.top;for(let i=0;i<n;i++){const a=rnd(0,TAU),v=rnd(140,340);PTS.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-90,l:1,c:pick(['#34bdef','#ffc83d','#ff6f8d','#7cc142','#ffffff']),s:rnd(3,6.5),st:Math.random()<.45,r:rnd(0,6)})}if(!fxr)fxr=requestAnimationFrame(fxLoop)}
 function fxLoop(){const d=DPR();if(FXC.width!==innerWidth*d){FXC.width=innerWidth*d;FXC.height=innerHeight*d}fxc.setTransform(d,0,0,d,0,0);fxc.clearRect(0,0,innerWidth,innerHeight);PTS=PTS.filter(p=>(p.l-=.022)>0);for(const p of PTS){p.vy+=520*.016;p.vx*=.97;p.x+=p.vx*.016;p.y+=p.vy*.016;p.r+=.15;fxc.globalAlpha=Math.min(1,p.l*1.6);fxc.fillStyle=p.c;fxc.save();fxc.translate(p.x,p.y);fxc.rotate(p.r);if(p.st){fxc.beginPath();for(let k=0;k<8;k++){const rr=k%2?p.s*.42:p.s;fxc.lineTo(Math.cos(k*PI/4)*rr,Math.sin(k*PI/4)*rr)}fxc.fill()}else{fxc.beginPath();fxc.arc(0,0,p.s*.55,0,TAU);fxc.fill()}fxc.restore()}fxc.globalAlpha=1;fxr=PTS.length?requestAnimationFrame(fxLoop):0}
 document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.tile,.btn,.qc,.oc,.cat,.tab,.mtab,.op,.swc,.cfc,.node,.well,.slot,.tro,[data-poster],.pp,.seg button,.bobacv');if(t)burst(e.clientX,e.clientY,t.classList.contains('tile')?18:11)},true);
 
@@ -1989,18 +2021,26 @@ C.awards={gh:['.tab:nth-child(2)','Switch shelves'],html:()=>`<div class="tabs i
 C.games={hint:'Tap a game to play',html:()=>`<div class="scrolly fill"><div class="gmw"><div class="panel gmh in"><span class="chip g">New game</span><h2 class="tt">Games</h2><p>Small games R.J. made, playable right in your browser. More are on the way.</p></div><div class="gmg">${GAMES.map((x,i)=>`<div class="panel gmc in2${x.href?' gmp':''}" style="--i:${i}"><div class="gmd"><svg viewBox="0 0 100 100"><defs><radialGradient id="gm${i}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${x.a}"/><stop offset="1" stop-color="${x.b}"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#gm${i})"/>${x.href?'<path d="M14 50h72M50 14v72M24 24l52 52M76 24L24 76" stroke="rgba(255,255,255,.35)" stroke-width="2"/><circle cx="50" cy="50" r="12" fill="#fff"/><path d="M46 44l10 6-10 6z" fill="'+x.b+'"/>':'<circle cx="50" cy="50" r="10" fill="#fff"/><text x="50" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">?</text>'}</svg></div><b>${x.t}</b><small>${x.d}</small>${x.href?`<a class="btn sm gmb" href="${x.href}">▶ Play</a>`:'<span class="gml">🔒 Locked</span>'}</div>`).join('')}</div></div></div>`};
 /* Games list: to add a game, put it in games/<folder>/index.html and give it an href here */
 const GAMES=[
+ {t:'Bottoms Up',d:'Run a chip sample through a copper plating tool: cleave it, plate it with copper, and find out what your chip can power.',a:'#f0a46a',b:'#b5542a',href:'games/bottoms-up/'},
  {t:'Lucky 37 Casino',d:'A cartoon casino with fifteen games: blackjack, roulette, craps, three slot machines, chess, billiards and more. Play money only.',a:'#c9a2ff',b:'#5b2a9e',href:'games/casino/'},
- {t:'Bottoms Up',d:'Run a chip sample through RJ SEMI: cleave it, plate it with copper, and find out what your chip can power.',a:'#f0a46a',b:'#b5542a',href:'games/bottoms-up/'},
  {t:'Game 3',d:'Coming later',a:'#ff8c8c',b:'#e0474f'}];
 C.news={gh:['.nwc .btn','Tap a story'],html:()=>`<div class="nw2"><div class="glb in">${(()=>{const u=uid();return `<svg viewBox="0 0 200 200"><defs><radialGradient id="o${u}" cx=".35" cy=".3"><stop offset="0" stop-color="#9be5fc"/><stop offset="1" stop-color="#1590cf"/></radialGradient><clipPath id="c${u}"><circle cx="100" cy="100" r="80"/></clipPath></defs><circle cx="100" cy="106" r="84" fill="rgba(0,60,100,.08)"/><circle cx="100" cy="100" r="80" fill="url(#o${u})"/><g clip-path="url(#c${u})"><g style="animation:land2 12s linear infinite"><path d="M10 70q20-14 40-2t30 0q10 20-10 28t-22 22q-18-8-28-24t-10-24zM120 50q24-8 44 6t6 30q-16 6-26-8t-24-28zM90 130q20-6 34 6t-4 30q-20-2-26-16t-4-20z" fill="#7cc142" opacity=".85"/><path d="M210 70q20-14 40-2t30 0q10 20-10 28t-22 22q-18-8-28-24t-10-24zM320 50q24-8 44 6t6 30q-16 6-26-8t-24-28zM290 130q20-6 34 6t-4 30q-20-2-26-16t-4-20z" fill="#7cc142" opacity=".85"/></g></g><g fill="none" stroke="#fff" stroke-width="1.6" opacity=".45"><ellipse class="a-mer" cx="100" cy="100" rx="32" ry="80"/><path d="M20 100h160M30 62h140M30 138h140"/></g><circle cx="74" cy="70" r="18" fill="#fff" opacity=".18"/></svg>`})()}</div><div class="nwg scrolly">${[...LI_POSTS.map(x=>({tag:x.tag,post:1,h:x.h,d:x.d,t:x.t,pics:x.pics,url:x.url,cta:x.cta,go:x.go})),...NEWS,{tag:'LinkedIn',h:'Follow R.J. on LinkedIn for the latest posts',d:'linkedin.com/in/rjportacion',url:CONTACT.li,cta:'Open LinkedIn'}].map((n,i)=>`<div class="panel nwc${n.tag==='LinkedIn'?' li':''}" style="--i:${i}"><span class="chip ${n.tag==='Exploring'?'g':'b'}">${n.tag==='LinkedIn'?'<b class="lin">in</b> ':''}${n.tag}</span>${n.pics&&n.pics.length?`<div class="nwp">${n.pics.map((p,j)=>`<button class="nwi" data-pi="${i}:${j}" aria-label="Photo ${j+1} of ${n.pics.length}"><img src="${p}" alt="" loading="lazy"></button>`).join('')}</div>`:''}<h3>${n.h}</h3><p>${n.d}</p>${n.post&&n.t?`<p class="nwt">${n.t}</p>`:''}${n.url?`<a class="btn sm" href="${n.url}" target="_blank" rel="noopener">${n.cta||'Read the post'} ↗</a>`:n.go?`<button class="btn sm" data-go="${n.go[0]}">${n.go[1]} ›</button>`:''}</div>`).join('')}</div><div class="ticker"><div class="tk"><span>${TK}</span><span>${TK}</span></div></div></div><style>@keyframes land2{to{transform:translateX(-200px)}}</style>`,
- init:r=>{const L=[...LI_POSTS.map(x=>x.pics||[]),...NEWS.map(()=>[])];r.addEventListener('click',e=>{const b=e.target.closest('.nwi');if(!b)return;const [i,j]=b.dataset.pi.split(':').map(Number),P=L[i];let k=j;const o=document.createElement('div');o.className='nlb';const show=()=>{o.innerHTML=`<img src="${P[k]}" alt=""><div class="nlbb"><button class="btn sm" data-d="-1" ${P.length<2?'hidden':''}>‹</button><span>${k+1} / ${P.length}</span><button class="btn sm" data-d="1" ${P.length<2?'hidden':''}>›</button><button class="btn sm" data-x>Close</button></div>`};show();o.onclick=ev=>{const d=ev.target.closest('[data-d]');if(d){k=(k+ +d.dataset.d+P.length)%P.length;show();return}if(ev.target===o||ev.target.closest('[data-x]'))o.remove()};r.appendChild(o);try{SFX.select()}catch(_){}})}};
+ init:r=>{const L=[...LI_POSTS.map(x=>x.pics||[]),...NEWS.map(()=>[])];r.addEventListener('click',e=>{const b=e.target.closest('.nwi');if(!b)return;const [i,j]=b.dataset.pi.split(':').map(Number),P=L[i];let k=j;const o=document.createElement('div');o.className='nlb';const show=()=>{o.innerHTML=`<img src="${P[k]}" alt="" decoding="async"><div class="nlbb"><button class="btn sm" data-d="-1" ${P.length<2?'hidden':''}>‹</button><span>${k+1} / ${P.length}</span><button class="btn sm" data-d="1" ${P.length<2?'hidden':''}>›</button><button class="btn sm" data-x>Close</button></div>`};show();o.onclick=ev=>{const d=ev.target.closest('[data-d]');if(d){k=(k+ +d.dataset.d+P.length)%P.length;show();return}if(ev.target===o||ev.target.closest('[data-x]'))o.remove()};r.appendChild(o);try{SFX.select()}catch(_){}})}};
 
 C.contact={gh:['#cp','Copy my email'],html:()=>`<div class="scrolly fill" style="padding-top:6px">${MAIL.inboxHTML()}<div class="panel letter in" style="position:relative"><div class="stamp">${img3('rjhead',RJ,{mode:'head',w:120,h:120,yaw:.3})}</div><svg class="plane" viewBox="0 0 60 40" aria-hidden="true"><path d="M2 20L58 4L36 36L28 24Z" fill="#fff" stroke="#34bdef" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 24L58 4" stroke="#34bdef" stroke-width="2"/></svg><p class="to">To: You · From: R.J.</p><h2 class="tt" style="margin:10px 100px 16px 0">${CONTACT.lede}</h2><div class="lrow"><span class="lb">Email</span><a class="sel" href="mailto:${CONTACT.email}">${CONTACT.email}</a><button class="btn sm" id="cp">Copy</button></div><div class="lrow"><span class="lb">LinkedIn</span><a href="${CONTACT.li}" target="_blank" rel="noopener">linkedin.com/in/rjportacion</a></div><div class="lrow"><span class="lb">Location</span><b style="color:#555b61">${CONTACT.loc}</b></div><div class="lrow"><a class="btn pri" href="${PDF}" target="_blank" rel="noopener">Download resume PDF</a></div></div></div>`,
  init:r=>{const b=$('#cp',r);b.onclick=()=>{try{navigator.clipboard.writeText(CONTACT.email).then(()=>{b.textContent='Copied';SFX.save()},()=>b.textContent='Select the address')}catch(e){b.textContent='Select the address'}}}};
 
-C.settings={html:()=>`<div class="scrolly fill"><div class="panel in" style="max-width:760px;margin:6px auto;padding:10px 30px">${[['fx','TV filter','Drifting scanlines, a rolling glow, grain and a soft shimmer on every channel change.'],['mus','Music','Original background tunes for the menu and the plaza.'],['sfx','Sound effects','Clicks, zooms, chimes and plaza sounds.'],['hand','Pointer hand','A pointer in place of your mouse cursor, on computers.']].map(([k,t,s])=>`<div class="set"><div><b style="font-size:18px">${t}</b><br><span style="color:#8a9096">${s}</span></div><div class="seg" data-k="${k}"><button data-v="1" class="${S[k]?'on':''}">On</button><button data-v="0" class="${S[k]?'':'on'}">Off</button></div></div>`).join('')}<div class="set"><div><b style="font-size:18px">Startup</b><br><span style="color:#8a9096">Watch the intro again.</span></div><button class="btn sm" id="replay">Replay intro</button></div><div class="set"><div><b style="font-size:18px">Plaza guests</b><br><span style="color:#8a9096">Remove avatars you saved in this browser.</span></div><button class="btn sm" id="clr">Clear guests</button></div></div></div>`,
- init:r=>{$$('.seg',r).forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[g.dataset.k]=b.dataset.v==='1';$$('button',g).forEach(x=>x.classList.toggle('on',x===b));applyS();SFX.select()});$('#replay',r).onclick=()=>{endCh();CHV.classList.remove('on');setHash('');runIntro()};$('#clr',r).onclick=()=>{saveGuests([]);toast('Guests cleared.');SFX.back()}}};
+C.settings={html:()=>`<div class="scrolly fill"><div class="panel in" style="max-width:760px;margin:6px auto;padding:10px 30px">${[['fx','TV filter','Drifting scanlines, a rolling glow, grain and a soft shimmer on every channel change.'],['mus','Music','Original background tunes for the menu and the plaza.'],['sfx','Sound effects','Clicks, zooms, chimes and plaza sounds.'],['hand','Pointer hand','A pointer in place of your mouse cursor, on computers.']].map(([k,t,s])=>`<div class="set"><div><b style="font-size:18px">${t}</b><br><span style="color:#8a9096">${s}</span></div><div class="seg" data-k="${k}"><button data-v="1" class="${S[k]?'on':''}">On</button><button data-v="0" class="${S[k]?'':'on'}">Off</button></div></div>`).join('')}<div class="set"><div><b style="font-size:18px">Graphics</b><br><span style="color:#8a9096">Full looks best. Lite runs smoother on older or work laptops. Auto picks for you${PERF.mode==='auto'?` (now: ${PERF.lite?'Lite':'Full'})`:''}.</span></div><div class="seg" data-gfx>${[['full','Full'],['lite','Lite'],['auto','Auto']].map(([v,t])=>`<button data-v="${v}" class="${PERF.mode===v?'on':''}">${t}</button>`).join('')}</div></div>${INST.row()}<div class="set"><div><b style="font-size:18px">Startup</b><br><span style="color:#8a9096">Watch the intro again.</span></div><button class="btn sm" id="replay">Replay intro</button></div><div class="set"><div><b style="font-size:18px">Plaza guests</b><br><span style="color:#8a9096">Remove avatars you saved in this browser.</span></div><button class="btn sm" id="clr">Clear guests</button></div></div></div>`,
+ init:r=>{INST.bind(r);$$('.seg',r).forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(g.dataset.gfx!==undefined){PERF.set(b.dataset.v);$$('button',g).forEach(x=>x.classList.toggle('on',x===b));SFX.select();toast(b.dataset.v==='full'?'Full graphics on.':b.dataset.v==='lite'?'Lite graphics on. Reload for the full effect.':'Graphics set to Auto.');return}S[g.dataset.k]=b.dataset.v==='1';$$('button',g).forEach(x=>x.classList.toggle('on',x===b));applyS();SFX.select()});$('#replay',r).onclick=()=>{endCh();CHV.classList.remove('on');setHash('');runIntro()};$('#clr',r).onclick=()=>{saveGuests([]);toast('Guests cleared.');SFX.back()}}};
 
+
+/* ================= install as an app (home screen / desktop) ================= */
+const INST=(()=>{let ev=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});addEventListener('appinstalled',()=>{ev=null;try{toast('Installed. Find RJ’s Portfolio on your home screen.')}catch(_){}});
+ const msg=()=>standalone()?'Running as an app.':ev?'Put RJ’s Portfolio on your home screen or desktop.':ios?'In Safari, tap Share, then Add to Home Screen.':'In your browser menu, choose Install app or Add to Home screen.';
+ return {standalone,row:()=>`<div class="set"><div><b style="font-size:18px">Install as an app</b><br><span style="color:#8a9096" id="instm">${msg()}</span></div>${!standalone()&&ev?'<button class="btn sm pri" id="inst">Install</button>':''}</div>`,
+  bind:r=>{const b=$('#inst',r);if(b)b.onclick=async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(_){}ev=null;b.remove();const m=$('#instm',r);if(m)m.textContent=msg()}}}})();
+if('serviceWorker' in navigator&&/(^|\.)rojann\.com$|\.pages\.dev$|^localhost$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 /* guests */
 function guests(){try{return JSON.parse(localStorage.getItem('rj-guests2')||'[]')}catch(e){return[]}}
 function saveGuests(g){try{localStorage.setItem('rj-guests2',JSON.stringify(g))}catch(e){}}
@@ -2029,7 +2069,7 @@ C.plaza={mus:'plaza',gh:['.plz','Grab someone!',.5,.6],hint:'Grab anyone and swi
    if(!down&&e.pointerType==='mouse'){const a=pickAt(x,y);if(a!==hov){hov=a;CUR.over=a?'o':null;setCur()}}};
   const pu=e=>{if(!down)return;try{cv.releasePointerCapture(e.pointerId)}catch(_){}const a=down.a;if(down.moved){held=null;a.st='fall';CUR.lock=null;setCur()}else{a===open?closeB():talk(a)}down=null};
   cv.addEventListener('pointerdown',pd);cv.addEventListener('pointermove',pm);cv.addEventListener('pointerup',pu);cv.addEventListener('pointercancel',pu);cv.addEventListener('pointerleave',()=>{if(!down){hov=null;CUR.over=null;setCur()}});
-  const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;const chars=[];if(P.clientWidth!==Math.round(W)||P.clientHeight!==Math.round(H))size();
+  const loop=now=>{if(PERF.skip(loop)){raf=requestAnimationFrame(loop);return}const dt=Math.min(.05,(now-last)/1000);last=now;const chars=[];if(P.clientWidth!==Math.round(W)||P.clientHeight!==Math.round(H))size();
    for(const a of A){const pose=POSE(a.p.b||1);let bob=0;
     a.bt-=dt;if(a.bt<0){a.blink=.1;if(a.bt<-.12){a.blink=1;a.bt=rnd(2,5.5)}}pose.blink=a.blink;
     if(a.st==='idle'){a.t-=dt;pose.nod=Math.sin(now/900+a.ph)*.05;pose.tilt=Math.sin(now/1300+a.ph)*.06;if(a.t<=0){if(Math.random()<.25){a.ty=0;a.t=rnd(1,2.5)}else{const ang=rnd(0,TAU),rr=Math.sqrt(Math.random())*ROAM;a.tx=Math.sin(ang)*rr;a.tz=Math.cos(ang)*rr;a.st='walk'}}}
@@ -2065,7 +2105,7 @@ C.maker={mus:'plaza',gh:['#mkav','Drag to spin',.5,.45],hint:'Drag the avatar to
   let hyS=0,ndS=0,yaw=.35,yv=0,drag=null,hopT=9,raf=0,last=performance.now(),bt=2,blink=1,camC={...CAMS.full,e:[...CAMS.full.e],t:[...CAMS.full.t]};
   const size=()=>{const b=box.getBoundingClientRect(),d=DPR();cv.width=Math.max(2,Math.round(b.width*d));cv.height=Math.max(2,Math.round(b.height*d))};size();
   const rebuild=hop=>{parts=charPartsRaw(p);if(hop){hopT=0;SFX.pop(.8+Math.random()*.6)}};
-  const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(X){const tg=CAMS[MT.find(x=>x[0]===tab)[2]],k=Math.min(1,dt*6);for(let i=0;i<3;i++){camC.e[i]+=(tg.e[i]-camC.e[i])*k;camC.t[i]+=(tg.t[i]-camC.t[i])*k}camC.f+=(tg.f-camC.f)*k;
+  const loop=now=>{if(PERF.skip(loop)){raf=requestAnimationFrame(loop);return}const dt=Math.min(.05,(now-last)/1000);last=now;if(X){const tg=CAMS[MT.find(x=>x[0]===tab)[2]],k=Math.min(1,dt*6);for(let i=0;i<3;i++){camC.e[i]+=(tg.e[i]-camC.e[i])*k;camC.t[i]+=(tg.t[i]-camC.t[i])*k}camC.f+=(tg.f-camC.f)*k;
     if(!drag){yv*=.92;yaw+=yv*dt;yaw+=angD(.35+Math.sin(now/2400)*.25,yaw)*dt*.8}
     bt-=dt;if(bt<0){blink=.1;if(bt<-.12){blink=1;bt=rnd(2,5)}}
     hopT+=dt;const hp=hopT<.6?Math.sin(hopT/.6*PI):0,sq=hopT<.75?Math.sin(hopT/.75*TAU)*.12*(1-hopT/.75):0;
@@ -2125,8 +2165,8 @@ function bake(parts,tag){const G=new Map();for(const p of parts){const key=p.c.m
    for(let v=0;v<vc;v++){const x=g.p[v*3],y=g.p[v*3+1],z=g.p[v*3+2];P.push(m[0]*x+m[4]*y+m[8]*z+m[12],m[1]*x+m[5]*y+m[9]*z+m[13],m[2]*x+m[6]*y+m[10]*z+m[14]);const a=g.n[v*3],b=g.n[v*3+1],c=g.n[v*3+2],nx=n3[0]*a+n3[1]*b+n3[2]*c,ny=n3[3]*a+n3[4]*b+n3[5]*c,nz=n3[6]*a+n3[7]*b+n3[8]*c,l=Math.hypot(nx,ny,nz)||1;N.push(nx/l,ny/l,nz/l)}
    for(let j=0;j<g.i.length;j++)I.push(g.i[j]+nv);nv+=vc}flush()}return out}
 /* adaptive resolution: drop render scale when frames run slow */
-const GLQ={max:1.5,acc:0,n:0,last:0};const DPR=()=>Math.min(GLQ.max,devicePixelRatio||1);
-(function q(now){requestAnimationFrame(q);if(GLQ.last){const d=now-GLQ.last;if(d<200){GLQ.acc+=d;GLQ.n++}}GLQ.last=now;if(GLQ.n>=90){const avg=GLQ.acc/GLQ.n;const top=Math.min(1.5,devicePixelRatio||1);if(avg>20&&GLQ.max>.75)GLQ.max=Math.max(.75,Math.min(GLQ.max,top)-.25);else if(avg<15.5&&GLQ.max<top)GLQ.max=Math.min(top,GLQ.max+.25);GLQ.acc=0;GLQ.n=0}})(0);
+const GLQ={max:PERF.lite?1:1.5,acc:0,n:0,last:0,slow:0};const DPR=()=>Math.min(GLQ.max,PERF.lite?1:1.5,devicePixelRatio||1);
+(function q(now){requestAnimationFrame(q);if(GLQ.last){const d=now-GLQ.last;if(d<200){GLQ.acc+=d;GLQ.n++}}GLQ.last=now;if(GLQ.n>=90){const avg=GLQ.acc/GLQ.n;const top=Math.min(1.5,devicePixelRatio||1);const lo=PERF.lite?.6:.75,hi=PERF.lite?Math.min(1,top):top;if(avg>20&&GLQ.max>lo)GLQ.max=Math.max(lo,Math.min(GLQ.max,top)-.25);else if(avg<15.5&&GLQ.max<hi)GLQ.max=Math.min(hi,GLQ.max+.25);if(avg>26&&GLQ.max<=.75&&!document.hidden){if(++GLQ.slow>=2)PERF.demote()}else GLQ.slow=0;GLQ.acc=0;GLQ.n=0}})(0);
 const TITLE=(()=>{
  const EL=$('#title'),cv=$('#tcv'),logo=$('#tlogo');let X=null,raf=0,on=false,last=0,T=0,mx=.5,my=.5,sx=0,sy=0,hopT=9,cheer=0,leaving=false;
  /* logo letters */
@@ -2249,7 +2289,7 @@ const TITLE=(()=>{
    add(ex,'sph',MM(mT(0,.04,0),mS(.55*(1-hp*.3),.004,.45*(1-hp*.3))),[.55,.45,.3],.26,0,0)}
   return {ex,chars}}
  const size=()=>{const d=DPR(),w=Math.max(2,Math.round(cv.clientWidth*d)),h=Math.max(2,Math.round(cv.clientHeight*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}};
- const loop=now=>{raf=requestAnimationFrame(loop);if((!on&&!EL.classList.contains('go'))||document.hidden)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=dt;hopT+=dt;cheer-=dt;size();
+ const loop=now=>{raf=requestAnimationFrame(loop);if((!on&&!EL.classList.contains('go'))||document.hidden)return;if(PERF.skip(loop))return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=dt;hopT+=dt;cheer-=dt;size();
   sx+=((mx-.5)*2-sx)*Math.min(1,dt*3);sy+=((my-.5)*2-sy)*Math.min(1,dt*3);if(((T*30)|0)%2===0){flare();logo.style.transform=`translate(${(-sx*2.5).toFixed(1)}px,${(-sy*1.2).toFixed(1)}px)`;CLL.forEach(([e,k])=>e.style.transform=`translate(${(sx*14*k).toFixed(1)}px,0)`)}
   const W=cv.width,H=cv.height,port=H>W*1.05,sc=scene(T,W,H);
   let cam=port?{e:[sx*.35,1.7-sy*.15,9.4],t:[0,2.3,0],f:.66}:{e:[-1.5+sx*.5,1.45-sy*.2,7.4],t:[-1.5,2.15,0],f:.58};
@@ -3470,7 +3510,7 @@ const WS=(()=>{const CV=document.createElement('canvas');let X=null;try{X=GL3(CV
   handshake:[1.95,.3,.42,[.12,.62,.3]],wayfair:[2.0,.3,.42,[.12,.62,.3]],ignite:[.58,.7,1.15,[1.6,0,0]],rhsa:[.02,.46,1.0,[.1,.55,-.3]],amb:[.04,.5,.95,[.25,.5,-.3]],shah:[0,.28,.62,[.02,.75,.1]],tfc:[0,.4,.76,[-.15,.9,-.2]],symp:[.62,.62,.95]};
  const topCam=(k,w,h,tm=0,vo)=>{const dp=DP[k]||0,a=w/h,zc=-dp/2-.55-dp*.25,v=vo||VW[k]||[.26,.93,1],o=v[3]||[0,0,0],dist=((a>2.4?10.6:a>1.9?12:16.5)+dp*1.7)*v[2],zt=(a>1.9?zc:zc-.45)+o[2],yaw=v[0]+.07*Math.sin(tm*.13+v[0]*9),pc=v[1],t=[-.1+o[0],.4+o[1],zt];
   return {t,e:[t[0]+dist*Math.sin(yaw)*Math.cos(pc),t[1]+dist*Math.sin(pc),t[2]+dist*Math.cos(yaw)*Math.cos(pc)],f:.5}};
- const loop=()=>{requestAnimationFrame(loop);if(!X||document.hidden||view!=='ch')return;if((loop.k=(loop.k||0)+1)%2&&GLQ.max<1)return;
+ const loop=()=>{requestAnimationFrame(loop);if(!X||document.hidden||view!=='ch')return;if((loop.k=(loop.k||0)+1)%2&&(GLQ.max<1||PERF.lite))return;
   const cs=$$('.slide canvas.wscv,.wall canvas.wscv');if(!cs.length)return;const now=performance.now()/1000;
   for(const c of cs){try{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth||r.width<20)continue;const f=S[c.dataset.scn];if(!f)continue;const d=Math.min(1.25,DPR()),w=Math.round(r.width*d),h=Math.round(r.height*d);
    if(CV.width!==w||CV.height!==h){CV.width=w;CV.height=h}if(c.width!==w||c.height!==h){c.width=w;c.height=h}if(!c._lr||now-c._lr>.6)c._t0=now;c._lr=now;LFL=null;const sc=f(now-c._t0+.01);
@@ -3558,8 +3598,8 @@ window.__WS=WS;window.__AMQ5=()=>{};
    so opening those channels later doesn't stall on first render */
 (()=>{const q=Object.keys(WS.S),cv=document.createElement('canvas');cv.width=48;cv.height=32;
  const sched=()=>{if(!q.length)return;'requestIdleCallback' in window?requestIdleCallback(step,{timeout:3000}):setTimeout(step,250)};
- const step=dl=>{if(document.hidden){setTimeout(sched,1000);return}if(dl&&dl.timeRemaining&&dl.timeRemaining()<10&&!dl.didTimeout){sched();return}const k=q.shift();try{WS.shot(k,cv,0)}catch(e){}setTimeout(sched,60)};
- addEventListener('load',()=>setTimeout(sched,3500))})();
+ const step=dl=>{if(document.hidden){setTimeout(sched,1000);return}if(dl&&dl.timeRemaining&&dl.timeRemaining()<10&&!dl.didTimeout){sched();return}const k=q.shift();try{WS.shot(k,cv,0)}catch(e){}setTimeout(sched,PERF.lite?700:60)};
+ addEventListener('load',()=>setTimeout(sched,PERF.lite?9000:3500))})();
 /* ================= intro ================= */
 let introT=[];
 let GATED=false;
