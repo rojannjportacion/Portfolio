@@ -6,7 +6,7 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
 
-# pages, news and the service worker: always check for a newer copy
+# pages, news and the old offline-helper remover: always check for a newer copy
 /
   Cache-Control: no-cache
 /index.html
@@ -15,15 +15,10 @@
   Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache
-/manifest.webmanifest
-  Cache-Control: no-cache
-  Content-Type: application/manifest+json
 /games/*
   Cache-Control: no-cache
 
 # images and the resume: cache for a week, refresh in the background after that
-/icons/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 /news/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 /*.png

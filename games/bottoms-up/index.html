@@ -2,12 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1d1104">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#1d1104">
 <title>Bottoms Up</title>
 <link rel="canonical" href="https://rojann.com/games/bottoms-up/">
-<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="RJ's Portfolio"><meta property="og:title" content="Bottoms Up · RJ's Portfolio">
 <meta property="og:description" content="Plate copper into a chip sample in this short hands-on browser game by R.J. Portacion: cleave a wafer, tape it, run the plating tool and see what your chip can power."><meta property="og:url" content="https://rojann.com/games/bottoms-up/"><meta property="og:image" content="https://rojann.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
 
@@ -22,7 +20,7 @@
    COLOUR amber room light, copper-bath blue, copper; pink only for tape.  TYPE Bowlby One + B612 (a cockpit face)
    LAYOUT 1280x720 stage: steps on top, machine in the middle, control panel at the bottom */
 html,body{margin:0;height:100%;overflow:hidden;touch-action:none;background:#1d1104;font-family:B612,sans-serif;color:#ffe9b8;overscroll-behavior:none}
-body{position:fixed;top:env(safe-area-inset-top,0);right:env(safe-area-inset-right,0);bottom:env(safe-area-inset-bottom,0);left:env(safe-area-inset-left,0);contain:paint}
+body{position:fixed;inset:0;width:100%;contain:paint}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 canvas{position:absolute;inset:0;width:1280px;height:720px;touch-action:none;display:block}
 a.lk{position:absolute;display:none;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;font-weight:700;border-radius:10px;white-space:nowrap}
@@ -1141,7 +1139,7 @@ const run=dt=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;fresh();
 let last=0;let fT=0,fN=0;function pace(ms){if(ms>120||document.hidden){fT=fN=0;return}fT+=ms;if(++fN<45)return;const m=fT/fN;fT=fN=0;if(m>22&&K>.8&&fade<=0&&!PT.size){KMAX=Math.max(.8,K*(m>40?.66:.8));fit()}}
 document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():AC.resume().catch(()=>{})});
-const tickF=t=>{requestAnimationFrame(tickF);if(last)pace(t-last);const dt=Math.min(.034,(t-last)/1000||.016);last=t;if(!window.__G.test){if(PORT&&LG){g=LG;run(dt);g=G0;compose()}else run(dt)}};
+const tickF=t=>{requestAnimationFrame(tickF);if(last&&t-last<10.5)return; /* 120/144 Hz screens: draw every other refresh */if(last)pace(t-last);const dt=Math.min(.034,(t-last)/1000||.016);last=t;if(!window.__G.test){if(PORT&&LG){g=LG;run(dt);g=G0;compose()}else run(dt)}};
 window.__G={test:false,run,get PORT(){return PORT},get PL(){return PL},go,TUNE,get S(){return S},get B(){return B},get SHIFT(){return SHIFT},get scene(){return scene},get fade(){return fade},get st(){return{cl,tp,rs,pw,pl,rn,xr,zy,en,po,rp,rv}},ST,SIZES,newBench,get zones(){return lastZones}};
 requestAnimationFrame(tickF);
 }
