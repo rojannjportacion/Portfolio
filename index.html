@@ -921,7 +921,7 @@ body[data-cur=p] #cursor .cp,body[data-cur=h] #cursor .ch,body[data-cur=o] #curs
 .wscv{position:absolute;inset:0;width:100%;height:100%;display:block;background:linear-gradient(#e6f2fa,#f4f9fc)}
 .wtag{position:absolute;left:12px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.88);color:#1e8fd0;font-weight:700;font-size:12.5px;letter-spacing:.04em;box-shadow:0 2px 0 rgba(150,190,215,.5)}
 #ghc{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:19;display:none;pointer-events:none;transform-origin:0 0;box-sizing:border-box;border:0 solid #c9d2d8;background:rgba(255,255,255,.12);box-shadow:0 0 0 1px rgba(255,255,255,.6) inset;will-change:transform}
-.wscv{z-index:1}.wsov{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}.wtag{z-index:2}
+.wscv{z-index:1}video.wscv{object-fit:cover;pointer-events:none}.wsov{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}.wtag{z-index:2}
 .mt{position:absolute;z-index:0;left:0;top:0;width:640px;height:368px;transform-origin:0 0;opacity:0;background:#1b1d29;color:#fff;font:600 15px/1.2 "Fredoka",system-ui,sans-serif;display:flex;flex-direction:column;padding:10px;box-sizing:border-box;pointer-events:none;backface-visibility:hidden}
 .mtt{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 9px}.mtr{color:#ff6b6b}
 .mtg3{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:7px}
@@ -1959,7 +1959,7 @@ const MTBG=['linear-gradient(90deg,transparent 58%,#ff8a3c 58% 78%,transparent 7
  'linear-gradient(transparent 18%,#b56cff 18% 21%,transparent 21%),linear-gradient(90deg,#3a3e55 0 2px,transparent 2px) 0 0/40px 100%,linear-gradient(#2c2e40,#181a24)',
  'linear-gradient(#7a5a3c 0 4%,transparent 4%) 0 38%/100% 30% no-repeat,repeating-linear-gradient(90deg,#c0504d 0 9px,#e0b84a 9px 17px,#4f7fbf 17px 26px,#6aa36a 26px 33px,#9b6fc0 33px 40px) 0 10%/100% 26% no-repeat,linear-gradient(#ece4d6,#cdbfa6)'];
 const mtgHTML=()=>`<div class="mt" aria-hidden="true"><div class="mtt"><b>IGNITE · E-board sync</b><span class="mtr">● REC 24:13</span></div><div class="mtg3">${MTG.map(([n,p],i)=>`<div class="mtc" style="background:${MTBG[i]}">${img3('mtb'+i,p,{mode:'bust',w:200,h:150,yaw:.08},'mc')}${img3('mtbo'+i,{...p,mouth:3},{mode:'bust',w:200,h:150,yaw:.08},'mo')}<span class="mtn">${n}${i?'':' (you)'}</span><span class="mtw"><i></i><i></i><i></i></span></div>`).join('')}<div class="mtc mts"><b>Spring kickoff · plan</b><i></i><i></i><i></i><em>Shared by Thu</em></div></div><div class="mtb"><i></i><i></i><i></i><i></i><b>Leave</b></div></div>`;
-const jobPanel=j=>`<div class="panel xp2 scrolly" style="--c1:${j.c[0]};--c2:${j.c[1]}"><div class="xh">${emb(j.ic,j.c)}<div><h2 class="tt">${j.title}</h2><p class="org">${j.org}</p><div class="meta"><span class="chip b">${j.when}</span>${j.where?`<span class="chip">${j.where}</span>`:''}</div></div></div>${j.scn?`<div class="wscn"><canvas class="wscv" data-scn="${j.scn}" aria-label="R.J. at work"></canvas><span class="wtag"><i></i>R.J. at work</span></div>`:''}${j.hero?`<div class="hero">${heroHTML(j.hero,j.c)}</div>`:''}<div class="qg">${(j.q||[]).map(([ic,t,d],i)=>`<button class="qc" style="--i:${i}" aria-label="${t}"><span class="qi"><span class="qf"><span class="si">${ICO[ic]||ICO.star}</span><b>${t}</b><small>Tap to flip</small></span><span class="qb">${d}</span></span></button>`).join('')}</div>${j.gear&&j.gear.length?`<div class="gear"><span class="gl">Gear</span>${j.gear.map((g,i)=>`<span class="chip b" style="--i:${i}">${g}</span>`).join('')}</div>`:''}${j.go?`<div><button class="btn sm" data-go="${j.go[0]}">${j.go[1]}</button></div>`:''}</div>`;
+const jobPanel=j=>`<div class="panel xp2 scrolly" style="--c1:${j.c[0]};--c2:${j.c[1]}"><div class="xh">${emb(j.ic,j.c)}<div><h2 class="tt">${j.title}</h2><p class="org">${j.org}</p><div class="meta"><span class="chip b">${j.when}</span>${j.where?`<span class="chip">${j.where}</span>`:''}</div></div></div>${j.scn?`<div class="wscn">${wsTag(j.scn,'R.J. at work')}<span class="wtag"><i></i>R.J. at work</span></div>`:''}${j.hero?`<div class="hero">${heroHTML(j.hero,j.c)}</div>`:''}<div class="qg">${(j.q||[]).map(([ic,t,d],i)=>`<button class="qc" style="--i:${i}" aria-label="${t}"><span class="qi"><span class="qf"><span class="si">${ICO[ic]||ICO.star}</span><b>${t}</b><small>Tap to flip</small></span><span class="qb">${d}</span></span></button>`).join('')}</div>${j.gear&&j.gear.length?`<div class="gear"><span class="gl">Gear</span>${j.gear.map((g,i)=>`<span class="chip b" style="--i:${i}">${g}</span>`).join('')}</div>`:''}${j.go?`<div><button class="btn sm" data-go="${j.go[0]}">${j.go[1]}</button></div>`:''}</div>`;
 const coverSVG=p=>{const u=uid();const COV={
  cu:`<text x="12" y="32" font-size="22" font-weight="800" fill="#fff">Cu</text><rect x="12" y="44" width="96" height="74" rx="3" fill="#5c6e7e"/>${[22,52,82].map(x=>`<rect x="${x}" y="48" width="16" height="66" fill="#203040"/><rect x="${x}" y="70" width="16" height="44" fill="#e58a4f"/>`).join('')}<rect x="12" y="40" width="96" height="6" rx="2" fill="#f0a36d"/>`,
  bj:`<g transform="rotate(-10 46 80)"><rect x="22" y="44" width="46" height="64" rx="5" fill="#fff"/><text x="29" y="62" font-size="15" font-weight="800" fill="#222">A</text><path d="M45 74c-7 8-12 11-12 16a5 5 0 0 0 9 3l-2 7h10l-2-7a5 5 0 0 0 9-3c0-5-5-8-12-16z" fill="#222"/></g><g transform="rotate(9 80 84)"><rect x="56" y="48" width="46" height="64" rx="5" fill="#fff"/><text x="63" y="66" font-size="15" font-weight="800" fill="#e0384a">K</text><path d="M79 102c-9-7-13-11-13-16a6 6 0 0 1 13-2 6 6 0 0 1 13 2c0 5-4 9-13 16z" fill="#e0384a"/></g><circle cx="94" cy="30" r="15" fill="#ffc83d"/><text x="94" y="35" text-anchor="middle" font-size="13" font-weight="800" fill="#18243a">21</text>`,
@@ -1997,7 +1997,7 @@ C.projects={hint:'Swipe the shelf or tap a case',gh:['.cfc:not(.cur)','Tap a cas
   const ro=new ResizeObserver(lay);ro.observe(cf);lay();show();$('.carr.l',cf).disabled=sel<=0;$('.carr.r',cf).disabled=sel>=cs.length-1;
   return ()=>{removeEventListener('keydown',key);ro.disconnect()}}};
 
-C.research={hint:'Tap a poster to zoom in',gh:['[data-poster]','Tap to zoom in'],html:()=>`<div class="scrolly fill"><div class="wall">${RS.map((r,i)=>`<button class="panel frame in${i?'2':''}" data-poster="${r.k}" style="border-width:3px"><div class="ft">${r.scn?`<canvas class="wscv" data-scn="${r.scn}" aria-label="R.J. at the symposium"></canvas><span class="wtag"><i></i>Research Symposium 2026</span>`:ART[r.art]('')}</div><div class="fb"><h2 class="tt">${r.t}</h2><p class="org">${r.lab} · PI: ${r.pi}</p><div class="meta"><span class="chip b">${r.when}</span><span class="chip">4 panels</span></div><p style="color:#5d6369;margin:10px 0 0">${r.sum}</p></div></button>`).join('')}</div></div>`,
+C.research={hint:'Tap a poster to zoom in',gh:['[data-poster]','Tap to zoom in'],html:()=>`<div class="scrolly fill"><div class="wall">${RS.map((r,i)=>`<button class="panel frame in${i?'2':''}" data-poster="${r.k}" style="border-width:3px"><div class="ft">${r.scn?`${wsTag(r.scn,'R.J. at the symposium')}<span class="wtag"><i></i>Research Symposium 2026</span>`:ART[r.art]('')}</div><div class="fb"><h2 class="tt">${r.t}</h2><p class="org">${r.lab} · PI: ${r.pi}</p><div class="meta"><span class="chip b">${r.when}</span><span class="chip">4 panels</span></div><p style="color:#5d6369;margin:10px 0 0">${r.sum}</p></div></button>`).join('')}</div></div>`,
  init:(r,sub)=>{$$('[data-poster]',r).forEach(b=>b.onclick=()=>openPoster(b.dataset.poster));if(sub)openPoster(sub)}};
 const PX=[20,510],PY=[160,440];
 function openPoster(k){const r=RS.find(x=>x.k===k);if(!r)return;SFX.select();SFX.zoom();let pi=-1;
@@ -2364,12 +2364,23 @@ const RJIN=(()=>{const EL=$('#rjin'),Z=$('.rjz',EL),cv=$('#rjcv'),cx=cv.getConte
  function stop(){document.documentElement.classList.remove('boot');run=false;cancelAnimationFrame(raf);raf=0;EL.classList.remove('on','out');clean()}
  EL.addEventListener('click',reveal);addEventListener('resize',()=>{if(run)size()});
  return {start,reveal,stop,get on(){return run}}})();
+/* ================= "R.J. at work" dioramas as pre-rendered video loops =================
+   Each scene was rendered from the same 3D code into three loops: wide (desktop strip), medium (tablets, posters) and near-square (phones).
+   Only loops on screen play; they pause when the channel closes or the tab is hidden. Everything else on the site stays live. */
+const WSV=new Set(['amat','bhuiyan','wang','nanofab','reg','gongcha','staples','handshake','wayfair','ignite','rhsa','amb','shah','tfc','symp']),WSALL=true;
+const wsTag=(k,l)=>WSV.has(k)?`<video class="wscv wsv" data-scn="${k}" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-label="${l}"></video>`:`<canvas class="wscv" data-scn="${k}" aria-label="${l}"></canvas>`;
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.__vis=e.isIntersecting;sync(v)}),{threshold:.2});
+ const pick=v=>{const w=v.offsetWidth,h=v.offsetHeight;if(w<20||h<20)return;const k=v.dataset.scn,a=w/h,vr=a>2.15?'w':a>1.32||k==='symp'?'n':'s';if(v.__vr===vr)return;const t=v.__vr&&v.duration?v.currentTime/v.duration:0;v.__vr=vr;v.poster=`scenes/ws/${k}_${vr}.jpg`;v.src=`scenes/ws/${k}_${vr}.mp4`;if(t)v.addEventListener('loadedmetadata',()=>{try{v.currentTime=t*v.duration}catch(e){}},{once:true})};
+ const sync=v=>{if(v.__vis&&!document.hidden&&v.isConnected){pick(v);v.muted=true;const q=v.play();q&&q.catch(()=>{})}else v.pause()};
+ const ro=new ResizeObserver(es=>es.forEach(e=>{const v=e.target;if(v.__vr)pick(v)}));
+ setInterval(()=>{for(const v of document.querySelectorAll('video.wsv:not([data-o])')){v.dataset.o=1;io.observe(v);ro.observe(v)}},400);
+ document.addEventListener('visibilitychange',()=>document.querySelectorAll('video.wsv').forEach(sync))})();
 /* ================= "R.J. at work" dioramas ================= */
 const WS=(()=>{const CV=document.createElement('canvas');
  /* live slides: 3D goes to the slide as an image bitmap; the 2D extras (screens, labels) are drawn on a clear canvas stacked on top.
     The copy-based context is only made when that isn't supported (or for a debug snapshot). */
- let XO=null;try{if(typeof OffscreenCanvas!=='undefined'&&'transferToImageBitmap' in OffscreenCanvas.prototype&&typeof ImageBitmapRenderingContext!=='undefined')XO=GL3(new OffscreenCanvas(2,2),false)}catch(e){XO=null}
- let X=null,RXc=null;const getX=()=>{if(!X){try{X=GL3(CV,false)}catch(e){X=null}}return X};if(!XO)getX();
+ let XO=null;if(!WSALL)try{if(typeof OffscreenCanvas!=='undefined'&&'transferToImageBitmap' in OffscreenCanvas.prototype&&typeof ImageBitmapRenderingContext!=='undefined')XO=GL3(new OffscreenCanvas(2,2),false)}catch(e){XO=null}
+ let X=null,RXc=null;const getX=()=>{if(!X){try{X=GL3(CV,false)}catch(e){X=null}}return X};if(!XO&&!WSALL)getX();
  const P=(ex,g,m,c,a=1,sp=.25,rm=.2)=>ex.push(Pp(g,m,c,a,sp,rm));
  const BX=(ex,x,y,z,w,h,d,c,sp=.2,a=1)=>P(ex,'box',MM(mT(x,y,z),mS(w/2,h/2,d/2)),c,a,sp);
  const CY=(ex,x,y,z,r,h,c,sp=.3,a=1)=>P(ex,'cyl',MM(mT(x,y,z),mS(r,h,r)),c,a,sp);
@@ -3607,7 +3618,7 @@ const crPost=(x2,VPm,w,h,sc,CAMx)=>{const al=Math.max(0,Math.min(1,((CRS.pcW||0)
 window.__WS=WS;window.__AMQ5=()=>{};
 /* prewarm: bake each Experience/Work scene's static geometry and upload it to the GPU during idle time,
    so opening those channels later doesn't stall on first render */
-(()=>{const q=Object.keys(WS.S),cv=document.createElement('canvas');cv.width=48;cv.height=32;
+(()=>{const q=Object.keys(WS.S).filter(k=>!WSV.has(k)),cv=document.createElement('canvas');cv.width=48;cv.height=32;
  const sched=()=>{if(!q.length)return;'requestIdleCallback' in window?requestIdleCallback(step,{timeout:3000}):setTimeout(step,250)};
  const step=dl=>{if(document.hidden){setTimeout(sched,1000);return}if(dl&&dl.timeRemaining&&dl.timeRemaining()<10&&!dl.didTimeout){sched();return}const k=q.shift();try{WS.warm(k)}catch(e){}setTimeout(sched,PERF.lite?700:60)};
  addEventListener('load',()=>setTimeout(sched,PERF.lite?9000:3500))})();
